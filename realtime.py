@@ -2383,7 +2383,6 @@ def render_empty_world_map( latitude: float, longitude: float ) -> None:
 		key='live_world_map_entities_editor', use_container_width=True,
 		disabled=True, hide_index=True )
 
-
 def render_live_world_map( latitude: float, longitude: float ) -> None:
 	'''
 		Render normalized Live World entities on an operational PyDeck map with metrics,.
