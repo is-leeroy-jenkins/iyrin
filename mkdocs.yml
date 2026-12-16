@@ -33,7 +33,7 @@ theme:
     text: Roboto
     code: Roboto Mono
   icon:
-    logo: material/map-search
+    logo: resources/images/favicon.ico
 
 plugins:
   - search
