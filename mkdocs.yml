@@ -1,11 +1,11 @@
 site_name: Iyrin Documentation
 site_description: Documentation for Iyrin, a Streamlit application for geospatial analysis, scientific data, Live World operational intelligence, document processing, embeddings, vector storage, and multi-provider AI workflows.
 site_author: Terry D. Eppler
-site_url: https://is-leeroy-jenkins.github.io/Iyrin/
+site_url: https://is-leeroy-jenkins.github.io/iyrin/
 docs_dir: docs
 
-repo_url: https://github.com/is-leeroy-jenkins/Iyrin
-repo_name: is-leeroy-jenkins/Iyrin
+repo_url: https://github.com/is-leeroy-jenkins/iyrin
+repo_name: is-leeroy-jenkins/iyrin
 edit_uri: edit/main/docs/
 
 theme:
