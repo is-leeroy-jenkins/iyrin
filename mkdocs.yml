@@ -28,12 +28,12 @@ theme:
   palette:
     - scheme: slate
       primary: blue
-      accent: bluefavicon.ico
+      accent: blue
   font:
     text: Roboto
     code: Roboto Mono
-  icon:
-    logo: assets/images/favicon.ico
+  logo: assets/images/favicon.ico
+  favicon: assets/images/favicon.ico
 
 plugins:
   - search
