@@ -21960,8 +21960,7 @@ class Firms( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if rows is None:
-				throw_if( 'rows', rows )
+			throw_if( 'rows', rows )
 			if not isinstance( rows, list ):
 				raise TypeError( 'rows must be a list.' )
 			self.rows = rows
@@ -22523,14 +22522,12 @@ class OpenSky( Fetcher ):
 			exception = Error( exc )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = "normalize_states( self, payload: Dict[ str, Any ] | None=None ) -> Dict[ str, Any ] | None"
+			exception.method = "normalize_states( self, **args ) -> Dict[ str, Any ] | None"
 			Logger( ).write( exception )
 			raise exception
 	
-	def normalize_flights(
-			self,
-			payload: List[ Dict[ str, Any ] ] | None,
-			mode: str ) -> Dict[ str, Any ] | None:
+	def normalize_flights( self, payload: List[ Dict[ str, Any ] ] | None,
+		mode: str ) -> Dict[ str, Any  ] | None:
 		"""Normalize flights records returned by OpenSky.
 
 		Purpose:
@@ -22547,50 +22544,36 @@ class OpenSky( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			self.payload = payload
 			throw_if( 'mode', mode )
+			self.payload = payload
 			self.mode = mode
 			rows = self.payload or [ ]
 			items: List[ Dict[ str, Any ] ] = [ ]
-			
 			for row in rows:
-				items.append(
-					{
-							'icao24': row.get( 'icao24' ),
-							'callsign': (row.get( 'callsign' ) or '').strip( ),
-							'first_seen': row.get( 'firstSeen' ),
-							'last_seen': row.get( 'lastSeen' ),
-							'est_departure_airport': row.get( 'estDepartureAirport' ),
-							'est_arrival_airport': row.get( 'estArrivalAirport' ),
-							'est_departure_airport_horiz_distance_m':
-								row.get( 'estDepartureAirportHorizDistance' ),
-							'est_departure_airport_vert_distance_m':
-								row.get( 'estDepartureAirportVertDistance' ),
-							'est_arrival_airport_horiz_distance_m':
-								row.get( 'estArrivalAirportHorizDistance' ),
-							'est_arrival_airport_vert_distance_m':
-								row.get( 'estArrivalAirportVertDistance' ),
-							'departure_airport_candidates_count':
-								row.get( 'departureAirportCandidatesCount' ),
-							'arrival_airport_candidates_count':
-								row.get( 'arrivalAirportCandidatesCount' ),
-					}
-				)
-			
-			return {
-					'mode': self.mode,
-					'count': len( items ),
-					'items': items,
-			}
+				items.append( { 'icao24': row.get( 'icao24' ),
+					'callsign': (row.get( 'callsign' ) or '').strip( ),
+					'first_seen': row.get( 'firstSeen' ), 'last_seen': row.get( 'lastSeen' ),
+					'est_departure_airport': row.get( 'estDepartureAirport' ),
+					'est_arrival_airport': row.get( 'estArrivalAirport' ),
+					'est_departure_airport_horiz_distance_m': row.get(
+						'estDepartureAirportHorizDistance' ),
+					'est_departure_airport_vert_distance_m': row.get(
+						'estDepartureAirportVertDistance' ),
+					'est_arrival_airport_horiz_distance_m': row.get(
+						'estArrivalAirportHorizDistance' ),
+					'est_arrival_airport_vert_distance_m': row.get(
+						'estArrivalAirportVertDistance' ),
+					'departure_airport_candidates_count': row.get(
+						'departureAirportCandidatesCount' ),
+					'arrival_airport_candidates_count': row.get(
+						'arrivalAirportCandidatesCount' ), } )
+			return { 'mode': self.mode, 'count': len( items ), 'items': items, }
 		
 		except Exception as exc:
 			exception = Error( exc )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = (
-					'normalize_flights( self, payload: List[ Dict[ str, Any ] ] | None, '
-					'mode: str )'
-			)
+			exception.method = 'normalize_flights( self, **args )'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22612,52 +22595,34 @@ class OpenSky( Fetcher ):
 		try:
 			self.payload = payload
 			if not self.payload:
-				return {
-						'mode': 'track_aircraft',
-						'icao24': None,
-						'callsign': None,
-						'start_time': None,
-						'end_time': None,
-						'count': 0,
-						'items': [ ],
-				}
-			
+				return { 'mode': 'track_aircraft', 'icao24': None, 'callsign': None,
+					'start_time': None, 'end_time': None, 'count': 0, 'items': [ ], }
 			path = self.payload.get( 'path' ) or [ ]
 			items: List[ Dict[ str, Any ] ] = [ ]
 			for row in path:
-				items.append(
-					{
-							'time': row[ 0 ] if len( row ) > 0 else None,
-							'latitude': row[ 1 ] if len( row ) > 1 else None,
-							'longitude': row[ 2 ] if len( row ) > 2 else None,
-							'baro_altitude_m': row[ 3 ] if len( row ) > 3 else None,
-							'true_track_deg': row[ 4 ] if len( row ) > 4 else None,
-							'on_ground': row[ 5 ] if len( row ) > 5 else None,
-					}
-				)
-			
-			return {
-					'mode': 'track_aircraft',
-					'icao24': self.payload.get( 'icao24' ),
-					'callsign': self.payload.get( 'callsign' ) or self.payload.get( 'calllsign' ),
-					'start_time': self.payload.get( 'startTime' ),
-					'end_time': self.payload.get( 'endTime' ),
-					'count': len( items ),
-					'items': items,
-			}
+				items.append( { 'time': row[ 0 ] if len( row ) > 0 else None,
+					'latitude': row[ 1 ] if len( row ) > 1 else None,
+					'longitude': row[ 2 ] if len( row ) > 2 else None,
+					'baro_altitude_m': row[ 3 ] if len( row ) > 3 else None,
+					'true_track_deg': row[ 4 ] if len( row ) > 4 else None,
+					'on_ground': row[ 5 ] if len( row ) > 5 else None, } )
+			return { 'mode': 'track_aircraft', 'icao24': self.payload.get( 'icao24' ),
+				'callsign': self.payload.get( 'callsign' ) or self.payload.get( 'calllsign' ),
+				'start_time': self.payload.get( 'startTime' ),
+				'end_time': self.payload.get( 'endTime' ), 'count': len( items ), 'items': items, }
 		
 		except Exception as exc:
 			exception = Error( exc )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = "normalize_track( self, payload: Dict[ str, Any ] | None=None ) -> Dict[ str, Any ] | None"
+			exception.method = "normalize_track( self, **args ) -> Dict[ str, Any ] | None"
 			Logger( ).write( exception )
 			raise exception
 	
 	def fetch( self, mode: str='states_bbox', icao24: str='', airport: str='',
 			begin: Optional[ int ]=None, end: Optional[ int ]=None, time_value: Optional[ int ]=None,
-			lamin: float | None = None, lomin: float | None = None, lamax: float | None = None,
-			lomax: float | None = None, extended: bool=False, client_id: Optional[ str ]=None,
+			lamin: float | None=None, lomin: float | None=None, lamax: float | None=None,
+			lomax: float | None=None, extended: bool=False, client_id: Optional[ str ]=None,
 			client_secret: Optional[ str ]=None, time: int=20 ) -> Dict[ str, Any ] | None:
 		"""Fetch a result from the OpenSky provider.
 
@@ -22687,15 +22652,13 @@ class OpenSky( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if type( time ) is not int or time <= 0:
-				raise ValueError( 'time must be a positive integer.' )
-			throw_if( 'mode', mode )
-			if not isinstance( mode, str ):
-				raise TypeError( 'mode must be a string.' )
+			throw_if( 'icao24', icao24 )
+			throw_if( 'airport', airport )
+			throw_if( 'begin', begin )
+			throw_if( 'end', end )
 			self.timeout = time
 			self.mode = mode
 			active_mode = self.mode.strip( ).lower( )
-			
 			if active_mode == 'states_bbox':
 				params: Dict[ str, Any ] = { }
 				if time_value is not None:
@@ -22709,96 +22672,38 @@ class OpenSky( Fetcher ):
 					params[ 'lomax' ] = lomax
 				if extended:
 					params[ 'extended' ] = 1
-				
-				payload = self.request(
-					'/states/all',
-					params=params,
-					client_id=client_id,
-					client_secret=client_secret,
-				)
+				payload = self.request( '/states/all', params=params, client_id=client_id,
+					client_secret=client_secret, )
 				return self.normalize_states( payload )
 			
 			if active_mode == 'flights_aircraft':
-				throw_if( 'icao24', icao24 )
-				throw_if( 'begin', begin )
-				throw_if( 'end', end )
-				
-				payload = self.request(
-					'/flights/aircraft',
-					params={
-							'icao24': icao24.strip( ).lower( ),
-							'begin': begin,
-							'end': end,
-					},
-					client_id=client_id,
-					client_secret=client_secret,
-				)
+				payload = self.request( '/flights/aircraft',
+					params={ 'icao24': icao24.strip( ).lower( ), 'begin': begin, 'end': end, },
+					client_id=client_id, client_secret=client_secret, )
 				return self.normalize_flights( payload, active_mode )
 			
 			if active_mode == 'arrivals_airport':
-				throw_if( 'airport', airport )
-				throw_if( 'begin', begin )
-				throw_if( 'end', end )
-				
-				payload = self.request(
-					'/flights/arrival',
-					params={
-							'airport': airport.strip( ).upper( ),
-							'begin': begin,
-							'end': end,
-					},
-					client_id=client_id,
-					client_secret=client_secret,
-				)
+				payload = self.request( '/flights/arrival',
+					params={ 'airport': airport.strip( ).upper( ), 'begin': begin, 'end': end, },
+					client_id=client_id, client_secret=client_secret, )
 				return self.normalize_flights( payload, active_mode )
 			
 			if active_mode == 'departures_airport':
-				throw_if( 'airport', airport )
-				throw_if( 'begin', begin )
-				throw_if( 'end', end )
-				
-				payload = self.request(
-					'/flights/departure',
-					params={
-							'airport': airport.strip( ).upper( ),
-							'begin': begin,
-							'end': end,
-					},
-					client_id=client_id,
-					client_secret=client_secret,
-				)
+				payload = self.request( '/flights/departure',
+					params={ 'airport': airport.strip( ).upper( ), 'begin': begin, 'end': end, },
+					client_id=client_id, client_secret=client_secret, )
 				return self.normalize_flights( payload, active_mode )
 			
 			if active_mode == 'track_aircraft':
-				throw_if( 'icao24', icao24 )
-				payload = self.request(
-					'/tracks/all',
-					params={
-							'icao24': icao24.strip( ).lower( ),
-							'time': int( time_value or 0 ),
-					},
-					client_id=client_id,
-					client_secret=client_secret,
-				)
+				payload = self.request( '/tracks/all',
+					params={ 'icao24': icao24.strip( ).lower( ), 'time': int( time_value or 0 ), },
+					client_id=client_id, client_secret=client_secret, )
 				return self.normalize_track( payload )
-			
-			raise ValueError(
-				"Unsupported mode. Use 'states_bbox', 'flights_aircraft', "
-				"'arrivals_airport', 'departures_airport', or 'track_aircraft'."
-			)
-		
 		except Exception as exc:
 			exception = Error( exc )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = (
-					'fetch( self, mode: str=states_bbox, icao24: str=, airport: str=, '
-					'begin: int | None=None, end: int | None=None, time_value: int | None=None, '
-					'lamin: float | None=None, lomin: float | None=None, '
-					'lamax: float | None=None, lomax: float | None=None, '
-					'extended: bool=False, client_id: str | None=None, '
-					'client_secret: str | None=None, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			raise exception
 
 	@staticmethod
@@ -22836,7 +22741,7 @@ class OpenSky( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = "build_fetch_result( source: str, mode: str, url: str, status: int, data: Any ) -> Dict[ str, Any ]"
+			exception.method = "build_fetch_result( **args ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
 			raise exception from e
 
