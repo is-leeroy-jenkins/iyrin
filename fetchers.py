@@ -17438,10 +17438,7 @@ class AirNow( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'AirNow'
-			exception.method = (
-					'fetch_forecast_latlon( self, latitude: float, longitude: float, '
-					'date: str, distance: int=25, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_forecast_latlon( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17482,53 +17479,27 @@ class AirNow( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'current-zip').strip( ).lower( )
-			
 			if active_mode == 'current-zip':
-				return self.fetch_current_zip(
-					zip_code=zip_code,
-					distance=distance,
-					time=time
-				)
-			
+				return self.fetch_current_zip( zip_code=zip_code, distance=distance, time=time )
 			if active_mode == 'current-latlon':
-				return self.fetch_current_latlon(
-					latitude=latitude,
-					longitude=longitude,
-					distance=distance,
-					time=time
-				)
-			
+				return self.fetch_current_latlon( latitude=latitude, longitude=longitude,
+					distance=distance, time=time )
 			if active_mode == 'forecast-zip':
-				return self.fetch_forecast_zip(
-					zip_code=zip_code,
-					date=date,
-					distance=distance,
-					time=time
-				)
-			
+				return self.fetch_forecast_zip( zip_code=zip_code, date=date, distance=distance,
+					time=time )
 			if active_mode == 'forecast-latlon':
-				return self.fetch_forecast_latlon(
-					latitude=latitude,
-					longitude=longitude,
-					date=date,
-					distance=distance,
-					time=time
-				)
+				return self.fetch_forecast_latlon( latitude=latitude, longitude=longitude,
+					date=date, distance=distance, time=time )
 			
 			raise ValueError(
 				"Unsupported mode. Use 'current-zip', 'current-latlon', "
-				"'forecast-zip', or 'forecast-latlon'."
-			)
+				"'forecast-zip', or 'forecast-latlon'.")
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'AirNow'
-			exception.method = (
-					'fetch( self, mode: str=current-zip, zip_code: str=, '
-					'latitude: float | None=None, longitude: float | None=None, '
-					'date: str=, distance: int=25, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17596,10 +17567,7 @@ class AirNow( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'AirNow'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **ars ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -17679,10 +17647,7 @@ class ClimateData( Fetcher ):
 		self.payload = [ ]
 		self.timeout = 20
 		self.agents = cfg.AGENTS
-		self.headers = {
-				'Accept': 'application/json',
-				'User-Agent': self.agents
-		}
+		self.headers = { 'Accept': 'application/json', 'User-Agent': self.agents }
 	
 	def __dir__( self ) -> List[ str ]:
 		"""
@@ -17694,22 +17659,9 @@ class ClimateData( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'data_url',
-				'search_url',
-				'mode',
-				'params',
-				'payload',
-				'timeout',
-				'request',
-				'shape_dataset_rows',
-				'shape_data_rows',
-				'summarize_rows',
-				'fetch_datasets',
-				'fetch_data',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'data_url', 'search_url', 'mode', 'params', 'payload', 'timeout', 'request',
+			'shape_dataset_rows', 'shape_data_rows', 'summarize_rows', 'fetch_datasets',
+			'fetch_data', 'fetch', 'create_schema' ]
 	
 	def request( self, url: str, params: Optional[ Dict[ str, Any ] ] = None,
 			time: int=20 ) -> Dict[ str, Any ] | None:
@@ -17735,41 +17687,25 @@ class ClimateData( Fetcher ):
 		try:
 			throw_if( 'url', url )
 			self.url = url
-			
 			self.url = self.url.strip( )
 			self.params = { }
-			
 			for key, value in (params or { }).items( ):
 				if value is None:
 					continue
 				if isinstance( value, str ) and not value.strip( ):
 					continue
 				self.params[ key ] = value
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( )
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'request( self, url: str, params: Optional[ Dict[ str, Any ] ]=None, '
-					'time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'request( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17798,8 +17734,7 @@ class ClimateData( Fetcher ):
 			rows: List[ Dict[ str, Any ] ] = [ ]
 			
 			for item in self.records or [ ]:
-				rows.append(
-					{
+				rows.append( {
 							'Id': item.get( 'id', '' ),
 							'Dataset': (
 									item.get( 'dataset', None ) or
@@ -17815,8 +17750,7 @@ class ClimateData( Fetcher ):
 							),
 							'Start Date': item.get( 'startDate', '' ),
 							'End Date': item.get( 'endDate', '' )
-					}
-				)
+					} )
 			
 			return rows
 		
@@ -17824,10 +17758,7 @@ class ClimateData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'shape_dataset_rows( self, records: List[ Dict[ str, Any ] ] ) '
-					'-> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_dataset_rows( self, **args) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17854,10 +17785,8 @@ class ClimateData( Fetcher ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
 				row: Dict[ str, Any ] = { }
-				
 				for key, value in item.items( ):
 					friendly_key = str( key ).replace( '_', ' ' ).title( )
 					row[ friendly_key ] = value
@@ -17870,10 +17799,7 @@ class ClimateData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'shape_data_rows( self, records: List[ Dict[ str, Any ] ] ) '
-					'-> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_data_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17902,32 +17828,20 @@ class ClimateData( Fetcher ):
 			count = len( self.rows or [ ] )
 			first_title = ''
 			first_dataset = ''
-			
 			if self.rows:
 				first_title = str(
-					self.rows[ 0 ].get( 'Title', '' ) or
-					self.rows[ 0 ].get( 'Station', '' ) or
-					self.rows[ 0 ].get( 'Date', '' ) or ''
-				)
+					self.rows[ 0 ].get( 'Title', '' ) or self.rows[ 0 ].get( 'Station', '' ) or
+					self.rows[ 0 ].get( 'Date', '' ) or '' )
 				first_dataset = str(
-					self.rows[ 0 ].get( 'Dataset', '' ) or
-					self.rows[ 0 ].get( 'Datatype', '' ) or ''
-				)
-			
-			return {
-					'count': count,
-					'first_title': first_title,
-					'first_dataset': first_dataset
-			}
+					self.rows[ 0 ].get( 'Dataset', '' ) or self.rows[ 0 ].get( 'Datatype',
+						'' ) or '' )
+			return { 'count': count, 'first_title': first_title, 'first_dataset': first_dataset }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -17961,17 +17875,10 @@ class ClimateData( Fetcher ):
 		"""
 		try:
 			self.mode = 'datasets'
-			base = self.request(
-				url=f'{self.search_url}/datasets',
-				params={
-						'keyword': keyword.strip( ),
-						'startDate': start_date.strip( ),
-						'endDate': end_date.strip( ),
-						'limit': max( 1, limit ),
-						'offset': max( 0, offset )
-				},
-				time=time
-			) or { }
+			base = self.request( url=f'{self.search_url}/datasets',
+				params={ 'keyword': keyword.strip( ), 'startDate': start_date.strip( ),
+					'endDate': end_date.strip( ), 'limit': max( 1, limit ),
+					'offset': max( 0, offset ) }, time=time ) or { }
 			
 			payload = base.get( 'raw', { } ) or { }
 			records = payload.get( 'results', [ ] ) if isinstance( payload, dict ) else [ ]
@@ -17990,10 +17897,7 @@ class ClimateData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'fetch_datasets( self, keyword: str=, start_date: str=, end_date: str=, '
-					'limit: int=25, offset: int=0, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_datasets( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18034,43 +17938,22 @@ class ClimateData( Fetcher ):
 			self.start_date = start_date
 			throw_if( 'end_date', end_date )
 			self.end_date = end_date
-			
 			self.mode = 'data'
-			base = self.request(
-				url=self.data_url,
-				params={
-						'dataset': self.dataset.strip( ),
-						'startDate': self.start_date.strip( ),
-						'endDate': self.end_date.strip( ),
-						'stations': stations.strip( ),
-						'dataTypes': data_types.strip( ),
-						'format': 'json',
-						'limit': max( 1, limit )
-				},
-				time=time
-			) or { }
-			
+			base = self.request( url=self.data_url,
+				params={ 'dataset': self.dataset.strip( ), 'startDate': self.start_date.strip( ),
+					'endDate': self.end_date.strip( ), 'stations': stations.strip( ),
+					'dataTypes': data_types.strip( ), 'format': 'json', 'limit': max( 1, limit ) },
+				time=time ) or { }
 			payload = base.get( 'raw', [ ] ) or [ ]
 			rows = self.shape_data_rows( payload if isinstance( payload, list ) else [ ] )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': payload
-			}
-		
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'fetch_data( self, dataset: str, start_date: str, end_date: str, '
-					'stations: str=, data_types: str=, limit: int=25, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_data( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18115,44 +17998,21 @@ class ClimateData( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'datasets').strip( ).lower( )
-			
 			if active_mode == 'datasets':
-				return self.fetch_datasets(
-					keyword=keyword,
-					start_date=start_date,
-					end_date=end_date,
-					limit=limit,
-					offset=offset,
-					time=time
-				)
-			
+				return self.fetch_datasets( keyword=keyword, start_date=start_date,
+					end_date=end_date, limit=limit, offset=offset, time=time )
 			if active_mode == 'data':
-				return self.fetch_data(
-					dataset=dataset,
-					start_date=start_date,
-					end_date=end_date,
-					stations=stations,
-					data_types=data_types,
-					limit=limit,
-					time=time
-				)
-			
-			raise ValueError( "Unsupported mode. Use 'datasets' or 'data'." )
-		
+				return self.fetch_data( dataset=dataset, start_date=start_date, end_date=end_date,
+					stations=stations, data_types=data_types, limit=limit, time=time )
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'fetch( self, mode: str=datasets, keyword: str=, dataset: str=, '
-					'start_date: str=, end_date: str=, stations: str=, data_types: str=, '
-					'limit: int=25, offset: int=0, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
-	def create_schema( self, function: str, tool: str,
-			description: str, parameters: dict,
+	def create_schema( self, function: str, tool: str, description: str, parameters: dict,
 			required: list[ str ] | None=None ) -> Dict[ str, str ] | None:
 		"""
 			Construct and return a fully dynamic OpenAI Tool API schema definition.
@@ -18215,10 +18075,7 @@ class ClimateData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'ClimateData'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -18305,21 +18162,9 @@ class EoNet( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'mode',
-				'params',
-				'payload',
-				'timeout',
-				'request',
-				'shape_event_rows',
-				'shape_category_rows',
-				'summarize_rows',
-				'fetch_events',
-				'fetch_categories',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'base_url', 'mode', 'params', 'payload', 'timeout', 'request', 'shape_event_rows',
+			'shape_category_rows', 'summarize_rows', 'fetch_events', 'fetch_categories', 'fetch',
+			'create_schema' ]
 	
 	def request( self, endpoint: str,
 			params: Optional[ Dict[ str, Any ] ] = None,
@@ -18346,42 +18191,24 @@ class EoNet( Fetcher ):
 		try:
 			throw_if( 'endpoint', endpoint )
 			self.endpoint = endpoint
-			
 			self.url = f'{self.base_url}/{self.endpoint.strip( )}'
 			self.params = { }
-			
 			for key, value in (params or { }).items( ):
 				if value is None:
 					continue
 				if isinstance( value, str ) and not value.strip( ):
 					continue
 				self.params[ key ] = value
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( )
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
-		
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'EoNet'
-			exception.method = (
-					'request( self, endpoint: str, '
-					'params: Optional[ Dict[ str, Any ] ]=None, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'request( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18402,36 +18229,21 @@ class EoNet( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if records is None:
-				throw_if( 'records', records )
+			throw_if( 'records', records )
 			if not isinstance( records, list ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
 				categories = item.get( 'categories', [ ] ) or [ ]
 				sources = item.get( 'sources', [ ] ) or [ ]
 				geometry = item.get( 'geometry', [ ] ) or [ ]
-				
 				category_titles = ', '.join(
-					[
-							str( category.get( 'title', '' ) )
-							for category in categories
-							if isinstance( category, dict )
-					]
-				)
-				
+					[ str( category.get( 'title', '' ) ) for category in categories if
+						isinstance( category, dict ) ] )
 				source_titles = ', '.join(
-					[
-							str(
-								source.get( 'id', '' ) or
-								source.get( 'title', '' )
-							)
-							for source in sources
-							if isinstance( source, dict )
-					]
-				)
+					[ str( source.get( 'id', '' ) or source.get( 'title', '' ) ) for source in
+						sources if isinstance( source, dict ) ] )
 				
 				last_geometry_date = ''
 				if geometry:
@@ -18442,32 +18254,18 @@ class EoNet( Fetcher ):
 				status = 'open'
 				if item.get( 'closed', None ) is not None:
 					status = 'closed'
-				
-				rows.append(
-					{
-							'Id': item.get( 'id', '' ),
-							'Title': item.get( 'title', '' ),
-							'Status': status,
-							'Closed': item.get( 'closed', None ),
-							'Categories': category_titles,
-							'Sources': source_titles,
-							'Geometry Count': len( geometry ),
-							'Last Geometry Date': last_geometry_date,
-							'Link': item.get( 'link', '' ),
-							'Description': item.get( 'description', '' )
-					}
-				)
+				rows.append( { 'Id': item.get( 'id', '' ), 'Title': item.get( 'title', '' ),
+					'Status': status, 'Closed': item.get( 'closed', None ),
+					'Categories': category_titles, 'Sources': source_titles,
+					'Geometry Count': len( geometry ), 'Last Geometry Date': last_geometry_date,
+					'Link': item.get( 'link', '' ), 'Description': item.get( 'description', '' )})
 			
 			return rows
-		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'EoNet'
-			exception.method = (
-					'shape_event_rows( self, records: List[ Dict[ str, Any ] ] ) '
-					'-> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_event_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18488,33 +18286,25 @@ class EoNet( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if records is None:
-				throw_if( 'records', records )
+			throw_if( 'records', records )
 			if not isinstance( records, list ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
-				rows.append(
-					{
+				rows.append( {
 							'Id': item.get( 'id', '' ),
 							'Title': item.get( 'title', '' ),
 							'Description': item.get( 'description', '' ),
 							'Link': item.get( 'link', '' )
-					}
-				)
+					} )
 			
 			return rows
-		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'EoNet'
-			exception.method = (
-					'shape_category_rows( self, records: List[ Dict[ str, Any ] ] ) '
-					'-> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_category_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18535,8 +18325,7 @@ class EoNet( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if rows is None:
-				throw_if( 'rows', rows )
+			throw_if( 'rows', rows )
 			if not isinstance( rows, list ):
 				raise TypeError( 'rows must be a list.' )
 			self.rows = rows
@@ -18544,30 +18333,19 @@ class EoNet( Fetcher ):
 			open_count = 0
 			first_title = ''
 			first_categories = ''
-			
 			for row in self.rows or [ ]:
 				if str( row.get( 'Status', '' ) ).lower( ) == 'open':
 					open_count += 1
-			
 			if self.rows:
 				first_title = str( self.rows[ 0 ].get( 'Title', '' ) or '' )
 				first_categories = str( self.rows[ 0 ].get( 'Categories', '' ) or '' )
-			
-			return {
-					'count': count,
-					'open_count': open_count,
-					'first_title': first_title,
-					'first_categories': first_categories
-			}
-		
+			return { 'count': count, 'open_count': open_count, 'first_title': first_title,
+				'first_categories': first_categories }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'EoNet'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18612,43 +18390,23 @@ class EoNet( Fetcher ):
 		"""
 		try:
 			self.mode = 'events'
-			base = self.request(
-				endpoint='events',
-				params={
-						'source': source.strip( ),
-						'category': category.strip( ),
-						'status': status.strip( ),
-						'limit': max( 1, limit ),
-						'days': max( 1, days ),
-						'start': start_date.strip( ),
-						'end': end_date.strip( ),
-						'bbox': bbox.strip( )
-				},
-				time=time
-			) or { }
+			base = self.request( endpoint='events',
+				params={ 'source': source.strip( ), 'category': category.strip( ),
+					'status': status.strip( ), 'limit': max( 1, limit ), 'days': max( 1, days ),
+					'start': start_date.strip( ), 'end': end_date.strip( ), 'bbox': bbox.strip( )},
+				time=time ) or { }
 			
 			payload = base.get( 'raw', { } ) or { }
 			records = payload.get( 'events', [ ] ) if isinstance( payload, dict ) else [ ]
 			rows = self.shape_event_rows( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': payload
-			}
-		
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'EoNet'
-			exception.method = (
-					'fetch_events( self, source: str=, category: str=, status: str=open, '
-					'limit: int=25, days: int=30, start_date: str=, end_date: str=, '
-					'bbox: str=, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_events( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -18670,25 +18428,13 @@ class EoNet( Fetcher ):
 		"""
 		try:
 			self.mode = 'categories'
-			base = self.request(
-				endpoint='categories',
-				params={ },
-				time=time
-			) or { }
-			
+			base = self.request( endpoint='categories', params={ }, time=time ) or { }
 			payload = base.get( 'raw', { } ) or { }
 			records = payload.get( 'categories', [ ] ) if isinstance( payload, dict ) else [ ]
 			rows = self.shape_category_rows( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': payload
-			}
-		
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
@@ -21739,8 +21485,7 @@ class OpenAQ( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if rows is None:
-				throw_if( 'rows', rows )
+			throw_if( 'rows', rows )
 			if not isinstance( rows, list ):
 				raise TypeError( 'rows must be a list.' )
 			self.rows = rows
@@ -21748,33 +21493,21 @@ class OpenAQ( Fetcher ):
 			first_name = ''
 			first_country = ''
 			first_parameter = ''
-			
 			if self.rows:
-				first_name = str(
-					self.rows[ 0 ].get( 'Name', '' ) or
-					self.rows[ 0 ].get( 'Location Id', '' ) or ''
-				)
+				first_name = str( self.rows[ 0 ].get( 'Name', '' ) or self.rows[ 0 ].get( 'Location Id',
+						'' ) or '' )
 				first_country = str( self.rows[ 0 ].get( 'Country', '' ) or '' )
 				first_parameter = str(
-					self.rows[ 0 ].get( 'Parameter', '' ) or
-					self.rows[ 0 ].get( 'Parameter Name', '' ) or ''
-				)
-			
-			return {
-					'count': count,
-					'first_name': first_name,
-					'first_country': first_country,
-					'first_parameter': first_parameter
-			}
+					self.rows[ 0 ].get( 'Parameter', '' ) or self.rows[ 0 ].get( 'Parameter Name',
+						'' ) or '' )
+			return { 'count': count, 'first_name': first_name, 'first_country': first_country,
+				'first_parameter': first_parameter }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenAQ'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -21814,41 +21547,22 @@ class OpenAQ( Fetcher ):
 		"""
 		try:
 			self.mode = 'locations'
-			base = self.request(
-				endpoint='locations',
-				params={
-						'country_id': None if country_id is None else country_id,
-						'coordinates': coordinates.strip( ),
-						'radius': radius,
-						'providers_id': providers_id.strip( ),
-						'parameters_id': parameters_id.strip( ),
-						'limit': max( 1, limit ),
-						'page': max( 1, page )
-				},
-				time=time
-			) or { }
-			
+			base = self.request( endpoint='locations',
+				params={ 'country_id': None if country_id is None else country_id,
+					'coordinates': coordinates.strip( ), 'radius': radius,
+					'providers_id': providers_id.strip( ), 'parameters_id': parameters_id.strip( ),
+					'limit': max( 1, limit ), 'page': max( 1, page ) }, time=time ) or { }
 			payload = base.get( 'raw', { } ) or { }
 			rows = self.shape_location_rows( payload )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': payload
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenAQ'
-			exception.method = (
-					'fetch_locations( self, country_id: int | None=None, coordinates: str=, '
-					'radius: int=25000, providers_id: str=, parameters_id: str=, '
-					'limit: int=25, page: int=1, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_locations( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -21897,10 +21611,7 @@ class OpenAQ( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenAQ'
-			exception.method = (
-					'fetch_latest( self, location_id: int, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_latest( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -21946,37 +21657,17 @@ class OpenAQ( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'locations').strip( ).lower( )
-			
 			if active_mode == 'locations':
-				return self.fetch_locations(
-					country_id=country_id,
-					coordinates=coordinates,
-					radius=radius,
-					providers_id=providers_id,
-					parameters_id=parameters_id,
-					limit=limit,
-					page=page,
-					time=time
-				)
-			
+				return self.fetch_locations( country_id=country_id, coordinates=coordinates,
+					radius=radius, providers_id=providers_id, parameters_id=parameters_id,
+					limit=limit, page=page, time=time )
 			if active_mode == 'latest':
-				return self.fetch_latest(
-					location_id=location_id,
-					time=time
-				)
-			
-			raise ValueError( "Unsupported mode. Use 'locations' or 'latest'." )
-		
+				return self.fetch_latest( location_id=location_id, time=time )
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenAQ'
-			exception.method = (
-					'fetch( self, mode: str=locations, location_id: int | None=None, '
-					'country_id: int | None=None, coordinates: str=, radius: int=25000, '
-					'providers_id: str=, parameters_id: str=, limit: int=25, '
-					'page: int=1, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22044,10 +21735,7 @@ class OpenAQ( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenAQ'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -22122,10 +21810,7 @@ class Firms( Fetcher ):
 		self.payload = ''
 		self.timeout = 20
 		self.agents = cfg.AGENTS
-		self.headers = {
-				'Accept': 'text/csv',
-				'User-Agent': self.agents
-		}
+		self.headers = { 'Accept': 'text/csv', 'User-Agent': self.agents }
 	
 	def __dir__( self ) -> List[ str ]:
 		"""
@@ -22137,22 +21822,10 @@ class Firms( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'map_key',
-				'mode',
-				'params',
-				'payload',
-				'timeout',
-				'resolve_map_key',
-				'request_csv',
-				'csv_to_rows',
-				'summarize_rows',
-				'fetch_area',
-				'fetch_data_availability',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'base_url', 'map_key', 'mode', 'params', 'payload', 'timeout', 'resolve_map_key',
+			'request_csv', 'csv_to_rows', 'summarize_rows', 'fetch_area',
+			'fetch_data_availability',
+			'fetch', 'create_schema' ]
 	
 	def resolve_map_key( self ) -> Optional[ str ]:
 		"""
@@ -22203,35 +21876,19 @@ class Firms( Fetcher ):
 			if self.map_key is None or not self.map_key.strip( ):
 				raise ValueError(
 					'FIRMS MAP_KEY not found. Set FIRMS_MAP_KEY or '
-					'NASA_FIRMS_MAP_KEY.'
-				)
+					'NASA_FIRMS_MAP_KEY.' )
 			
 			self.url = self.url.strip( )
 			self.params = { }
-			
-			self.response = requests.get(
-				url=self.url,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, headers=self.headers, timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.text
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
-		
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'request_csv( self, url: str, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'request_csv( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22282,9 +21939,7 @@ class Firms( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'csv_to_rows( self, csv_text: str ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method  'csv_to_rows( self, csv_text: str ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22314,36 +21969,23 @@ class Firms( Fetcher ):
 			first_date = ''
 			first_lat = ''
 			first_lon = ''
-			
 			if self.rows:
-				first_date = str(
-					self.rows[ 0 ].get( 'Acq Date', '' ) or
-					self.rows[ 0 ].get( 'Date', '' ) or ''
-				)
+				first_date = str( self.rows[ 0 ].get( 'Acq Date', '' ) or
+					self.rows[ 0 ].get( 'Date', '' ) or '' )
 				first_lat = str( self.rows[ 0 ].get( 'Latitude', '' ) or '' )
 				first_lon = str( self.rows[ 0 ].get( 'Longitude', '' ) or '' )
-			
-			return {
-					'count': count,
-					'first_date': first_date,
-					'first_lat': first_lat,
-					'first_lon': first_lon
-			}
-		
+			return { 'count': count, 'first_date': first_date, 'first_lat': first_lat,
+				'first_lon': first_lon }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
 	def fetch_area( self, source: str, area_coordinates: str='world',
-			day_range: int=1, date: str='',
-			time: int=20 ) -> Dict[ str, Any ] | None:
+			day_range: int=1, date: str='', time: int=20 ) -> Dict[ str, Any ] | None:
 		"""
 			Fetch FIRMS fire detections for an area.
 
@@ -22377,10 +22019,9 @@ class Firms( Fetcher ):
 		"""
 		try:
 			throw_if( 'source', source )
-			self.source = source
-			
-			self.mode = 'area'
 			throw_if( 'area_coordinates', area_coordinates )
+			self.source = source
+			self.mode = 'area'
 			if not isinstance( self.source, str ) or not isinstance( area_coordinates, str ):
 				raise TypeError( 'source and area_coordinates must be strings.' )
 			if type( day_range ) is not int or not 1 <= day_range <= 5:
@@ -22396,20 +22037,12 @@ class Firms( Fetcher ):
 			source_value = self.source.strip( ).upper( )
 			area_value = self.area_coordinates.strip( )
 			range_value = self.day_range
-			
-			url = (
-					f'{self.base_url}/area/csv/{self.map_key}/{source_value}/'
-					f'{area_value}/{range_value}'
-			)
+			url = ( f'{self.base_url}/area/csv/{self.map_key}/{source_value}/'
+					f'{area_value}/{range_value}' )
 			
 			if date.strip( ):
 				url = f'{url}/{date.strip( )}'
-			
-			base = self.request_csv(
-				url=url,
-				time=time
-			) or { }
-			
+			base = self.request_csv( url=url, time=time ) or { }
 			rows = self.csv_to_rows( str( base.get( 'raw', '' ) or '' ) )
 			
 			return {
@@ -22430,11 +22063,7 @@ class Firms( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'fetch_area( self, source: str, area_coordinates: str=world, '
-					'day_range: int=1, date: str=, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_area( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22462,33 +22091,19 @@ class Firms( Fetcher ):
 		try:
 			self.mode = 'data-availability'
 			sensor_value = sensor.strip( ).upper( )
-			
 			base = self.request_csv(
 				url=f'{self.base_url}/data_availability/csv/{self.map_key}/{sensor_value}',
-				time=time
-			) or { }
-			
+				time=time ) or { }
 			rows = self.csv_to_rows( str( base.get( 'raw', '' ) or '' ) )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': {
-							'sensor': sensor_value
-					},
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', '' )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': { 'sensor': sensor_value }, 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', '' ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'fetch_data_availability( self, sensor: str=ALL, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_data_availability( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22526,33 +22141,16 @@ class Firms( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'area').strip( ).lower( )
-			
 			if active_mode == 'area':
-				return self.fetch_area(
-					source=source,
-					area_coordinates=area_coordinates,
-					day_range=day_range,
-					date=date,
-					time=time
-				)
-			
+				return self.fetch_area( source=source, area_coordinates=area_coordinates,
+					day_range=day_range, date=date, time=time )
 			if active_mode == 'data-availability':
-				return self.fetch_data_availability(
-					sensor=sensor,
-					time=time
-				)
-			
-			raise ValueError( "Unsupported mode. Use 'area' or 'data-availability'." )
-		
+				return self.fetch_data_availability( sensor=sensor, time=time )
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'fetch( self, mode: str=area, source: str=VIIRS_NOAA21_NRT, '
-					'area_coordinates: str=world, day_range: int=1, date: str=, '
-					'sensor: str=ALL, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
