@@ -21939,7 +21939,7 @@ class Firms( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method  'csv_to_rows( self, csv_text: str ) -> List[ Dict[ str, Any ] ]'
+			exception.method = 'csv_to_rows( self, csv_text: str ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22180,14 +22180,14 @@ class Firms( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			self.required = required
 			throw_if( 'function', function )
-			self.function = function
 			throw_if( 'tool', tool )
-			self.tool = tool
 			throw_if( 'description', description )
-			self.description = description
 			throw_if( 'parameters', parameters )
+			self.required = required
+			self.function = function
+			self.tool = tool
+			self.description = description
 			self.parameters = parameters
 			if not isinstance( self.parameters, dict ):
 				raise TypeError( 'parameters must be a dictionary.' )
@@ -22216,10 +22216,7 @@ class Firms( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Firms'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -22261,17 +22258,12 @@ class OpenSky( Fetcher ):
 		super( ).__init__( )
 		self.timeout = 20
 		self.base_url = 'https://opensky-network.org/api'
-		self.token_url = (
-				'https://auth.opensky-network.org/auth/realms/opensky-network/'
-				'protocol/openid-connect/token'
-		)
+		self.token_url = ( 'https://auth.opensky-network.org/auth/realms/opensky-network/'
+				'protocol/openid-connect/token' )
 		self.client_id = None
 		self.client_secret = None
 		self.access_token = None
-		self.headers = {
-				'Accept': 'application/json',
-				'User-Agent': cfg.AGENTS,
-		}
+		self.headers = { 'Accept': 'application/json', 'User-Agent': cfg.AGENTS, }
 	
 	def __dir__( self ) -> List[ str ]:
 		"""List available OpenSky members.
@@ -22282,25 +22274,9 @@ class OpenSky( Fetcher ):
 		Returns:
 			List[ str ]: Provider response or normalized result.
 		"""
-		return [
-				'timeout',
-				'headers',
-				'response',
-				'url',
-				'result',
-				'query',
-				'token_url',
-				'base_url',
-				'client_id',
-				'client_secret',
-				'access_token',
-				'fetch',
-				'get_token',
-				'request',
-				'normalize_states',
-				'normalize_flights',
-				'normalize_track',
-		]
+		return [ 'timeout', 'headers', 'response', 'url', 'result', 'query', 'token_url',
+			'base_url', 'client_id', 'client_secret', 'access_token', 'fetch', 'get_token',
+			'request', 'normalize_states', 'normalize_flights', 'normalize_track', ]
 	
 	@property
 	def mode_options( self ) -> List[ str ]:
@@ -22312,13 +22288,8 @@ class OpenSky( Fetcher ):
 		Returns:
 			List[ str ]: Provider response or normalized result.
 		"""
-		return [
-				'states_bbox',
-				'flights_aircraft',
-				'arrivals_airport',
-				'departures_airport',
-				'track_aircraft',
-		]
+		return [ 'states_bbox', 'flights_aircraft', 'arrivals_airport', 'departures_airport',
+			'track_aircraft', ]
 	
 	def get_token( self, client_id: str, client_secret: str ) -> str:
 		'''
@@ -22343,23 +22314,16 @@ class OpenSky( Fetcher ):
 		'''
 		try:
 			throw_if( 'client_id', client_id )
-			self.client_id = client_id
 			throw_if( 'client_secret', client_secret )
+			self.client_id = client_id
 			self.client_secret = client_secret
 			if not isinstance( self.client_id, str ) or not isinstance( self.client_secret, str ):
 				raise TypeError( 'OAuth credentials must be strings.' )
-			response = requests.post(
-				self.token_url,
+			response = requests.post( self.token_url,
 				headers={ 'Content-Type': 'application/x-www-form-urlencoded' },
-				data={
-						'grant_type': 'client_credentials',
-						'client_id': self.client_id,
-						'client_secret': self.client_secret,
-				},
-				timeout=self.timeout,
-			)
+				data={ 'grant_type': 'client_credentials', 'client_id': self.client_id,
+					'client_secret': self.client_secret, }, timeout=self.timeout, )
 			response.raise_for_status( )
-			
 			payload = response.json( )
 			token = payload.get( 'access_token' )
 			if not token:
@@ -22367,7 +22331,6 @@ class OpenSky( Fetcher ):
 			
 			self.access_token = token
 			return token
-		
 		except Exception as exc:
 			exception = Error( exc )
 			exception.module = 'fetchers'
