@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f430359c-24d3-4e3f-b230-7043fd529607" name="Changes" comment="updates">
-      <change beforePath="$PROJECT_DIR$/mkdocs.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mkdocs.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,23 +51,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000011835" />
-      <entry key="MS500" value="1.0041181557595835" />
-      <entry key="S2" value="1.2812740666842004" />
-      <entry key="S5" value="1.8165016738908495" />
-      <entry key="S10" value="2.2488549231415327" />
-      <entry key="S30" value="2.7003590032452203" />
-      <entry key="S60" value="2.8428906401995166" />
-      <entry key="M2" value="2.933284829756122" />
-      <entry key="M5" value="3.586323697520987" />
-      <entry key="M10" value="5.325050790852497" />
-      <entry key="M15" value="6.907704995683275" />
-      <entry key="M30" value="10.736500383698658" />
-      <entry key="H1" value="16.389695144290453" />
-      <entry key="H2" value="26.53603270628394" />
-      <entry key="H4" value="48.49832961181333" />
-      <entry key="D1" value="177.08608727146327" />
-      <entry key="W1" value="349.0297640791394" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000004605" />
+      <entry key="S30" value="1.0001591584330778" />
+      <entry key="S60" value="1.0218255013255104" />
+      <entry key="M2" value="1.257013699755522" />
+      <entry key="M5" value="2.354223359450284" />
+      <entry key="M10" value="4.272232561446108" />
+      <entry key="M15" value="5.992836989166758" />
+      <entry key="M30" value="10.12787210703414" />
+      <entry key="H1" value="16.11208114256162" />
+      <entry key="H2" value="26.48077860487932" />
+      <entry key="H4" value="48.52423460472798" />
+      <entry key="D1" value="177.48826511518342" />
+      <entry key="W1" value="349.86119372898645" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -75,37 +75,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="2.9025929731434755E-291" />
-      <entry key="S60" value="5.387571784341699E-146" />
-      <entry key="M2" value="2.3211143410744978E-73" />
-      <entry key="M5" value="8.83646606515731E-30" />
-      <entry key="M10" value="2.972634522747341E-15" />
-      <entry key="M15" value="2.0680456103850468E-10" />
-      <entry key="M30" value="1.4686985972552643E-5" />
-      <entry key="H1" value="0.004608859531613165" />
-      <entry key="H2" value="0.10847153502378333" />
-      <entry key="H4" value="0.618152273703558" />
-      <entry key="D1" value="4.057650113459947" />
-      <entry key="W1" value="8.553508168272659" />
+      <entry key="S30" value="1.7107804884950538E-295" />
+      <entry key="S60" value="4.1361582277459555E-148" />
+      <entry key="M2" value="2.033754711794408E-74" />
+      <entry key="M5" value="3.336717421435642E-30" />
+      <entry key="M10" value="1.826677690158787E-15" />
+      <entry key="M15" value="1.4947677448974598E-10" />
+      <entry key="M30" value="1.2486464378915411E-5" />
+      <entry key="H1" value="0.004249588451965192" />
+      <entry key="H2" value="0.10415796511352331" />
+      <entry key="H4" value="0.6057366080867689" />
+      <entry key="D1" value="4.043951955814512" />
+      <entry key="W1" value="8.54937709403386" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8950250709290029" />
-      <entry key="MS500" value="0.9820690090253362" />
-      <entry key="S2" value="1.2736956796907706" />
-      <entry key="S5" value="1.8116620217291646" />
-      <entry key="S10" value="2.2456442375401564" />
-      <entry key="S30" value="2.6990037282595196" />
-      <entry key="S60" value="2.8421672557930635" />
-      <entry key="M2" value="2.9328898650692077" />
-      <entry key="M5" value="3.585733236814522" />
-      <entry key="M10" value="5.324062313388912" />
-      <entry key="M15" value="6.9065699974286945" />
-      <entry key="M30" value="10.735376648377867" />
-      <entry key="H1" value="16.393256435817403" />
-      <entry key="H2" value="26.643001557336248" />
-      <entry key="H4" value="49.113971868559304" />
-      <entry key="D1" value="181.1414726151766" />
-      <entry key="W1" value="357.5826892013244" />
+      <entry key="MS100" value="0.5034777750283593" />
+      <entry key="MS500" value="0.8717582395370622" />
+      <entry key="S2" value="0.9662711549639227" />
+      <entry key="S5" value="0.9863694348542658" />
+      <entry key="S10" value="0.993161333749547" />
+      <entry key="S30" value="0.9978743069308369" />
+      <entry key="S60" value="1.0206769086626277" />
+      <entry key="M2" value="1.256407410095244" />
+      <entry key="M5" value="2.353771684543798" />
+      <entry key="M10" value="4.271510781369523" />
+      <entry key="M15" value="5.991940377719078" />
+      <entry key="M30" value="10.126878616349975" />
+      <entry key="H1" value="16.115345761950945" />
+      <entry key="H2" value="26.58348411228241" />
+      <entry key="H4" value="49.12750684448571" />
+      <entry key="D1" value="181.5299591526213" />
+      <entry key="W1" value="358.4099879450639" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -138,7 +138,7 @@
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
+    "settings.editor.selected.configurable": "zielu.gittoolbox.app.config.v2"
   }
 }]]></component>
   <component name="PyConsoleOptionsProvider">
@@ -214,15 +214,7 @@
       <workItem from="1795294502346" duration="57000" />
       <workItem from="1795294909391" duration="12273000" />
       <workItem from="1795716122677" duration="876000" />
-      <workItem from="1797435656304" duration="2338000" />
-    </task>
-    <task id="LOCAL-00135" summary="updates">
-      <option name="closed" value="true" />
-      <created>1794619783647</created>
-      <option name="number" value="00135" />
-      <option name="presentableId" value="LOCAL-00135" />
-      <option name="project" value="LOCAL" />
-      <updated>1794619783648</updated>
+      <workItem from="1797435656304" duration="2757000" />
     </task>
     <task id="LOCAL-00136" summary="updates">
       <option name="closed" value="true" />
@@ -608,7 +600,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797437776900</updated>
     </task>
-    <option name="localTasksCounter" value="184" />
+    <task id="LOCAL-00184" summary="updates">
+      <option name="closed" value="true" />
+      <created>1797438037565</created>
+      <option name="number" value="00184" />
+      <option name="presentableId" value="LOCAL-00184" />
+      <option name="project" value="LOCAL" />
+      <updated>1797438037565</updated>
+    </task>
+    <option name="localTasksCounter" value="185" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
