@@ -1,0 +1,2949 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for Iyrin, a Streamlit application for geospatial analysis, scientific data, Live World operational intelligence, document processing, embeddings, vector storage, and multi-provider AI workflows.">
+      
+      
+        <meta name="author" content="Terry D. Eppler">
+      
+      
+        <link rel="canonical" href="https://is-leeroy-jenkins.github.io/Iyrin/api-default-contract-audit-2026-11-21/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>External API request-default audit — 2026-11-21 - Iyrin Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/css/iyrin.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#external-api-request-default-audit-2026-11-21" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Iyrin Documentation" class="md-header__button md-logo" aria-label="Iyrin Documentation" data-md-component="logo">
+      
+  <img src="../assets/images/favicon.ico" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Iyrin Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              External API request-default audit — 2026-11-21
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/is-leeroy-jenkins/Iyrin" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    is-leeroy-jenkins/Iyrin
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../user-guide/" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../live-world/" class="md-tabs__link">
+          
+  
+  
+  Live World
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../processing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI / ML Processing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Iyrin Documentation" class="md-nav__button md-logo" aria-label="Iyrin Documentation" data-md-component="logo">
+      
+  <img src="../assets/images/favicon.ico" alt="logo">
+
+    </a>
+    Iyrin Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/is-leeroy-jenkins/Iyrin" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    is-leeroy-jenkins/Iyrin
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/mapping-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/interactive-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/site-crawler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Crawler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/document-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/weather-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weather Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/environmental-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environmental Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/geological-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geological Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/astronomical-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Astronomical Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/celestial-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Celestial Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/public-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/artificial-intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/file-upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Upload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/data-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live World
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Live World
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-world/layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operational Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-world/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial Analysis & Geofencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-world/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-world/agent-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI / ML Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI / Processing API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/live-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live World API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmed-defects-and-corrective-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirmed defects and corrective actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-defaults-checked-against-official-provider-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other defaults checked against official provider references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-and-entrypoint-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client and entrypoint inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#direct-http-and-sdk-call-site-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct HTTP and SDK call-site inventory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge-and-provider-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge and provider validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="external-api-request-default-audit-2026-11-21">External API request-default audit — 2026-11-21<a class="headerlink" href="#external-api-request-default-audit-2026-11-21" title="Permanent link">&para;</a></h1>
+<h2 id="scope-and-method">Scope and method<a class="headerlink" href="#scope-and-method" title="Permanent link">&para;</a></h2>
+<p>A source-level inventory of the Python modules used by Iyrin, including the request-bearing
+provider classes in <code>fetchers.py</code>, <code>sources.py</code>, <code>generators.py</code> and <code>mapping.py</code>, and
+SDK-adjacent call sites in loaders, processors, storage, tools, app and realtime.
+The direct-request inventory below enumerates <code>93</code> explicit <code>requests.*</code>
+calls and <code>17</code> syntactically visible SDK client calls found in the inspected
+modules. Calls made inside third-party libraries or by dynamically assembled wrappers
+may not appear in this count. A source-code audit cannot prove a credentialed live endpoint
+accepts a request or that a remote dataset exists.</p>
+<p><strong>Result labels:</strong> "Documentation cross-checked" means the linked authoritative
+documentation was consulted for the relevant provider and representative defaults.
+"Source-inventoried" means code and dispatch defaults were enumerated, but individual
+endpoint/model parameter combinations have not all been independently verified.
+Do not treat the second label as an assurance of compatibility.</p>
+<h2 id="confirmed-defects-and-corrective-actions">Confirmed defects and corrective actions<a class="headerlink" href="#confirmed-defects-and-corrective-actions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Confirmed defect</th>
+<th>Corrective action</th>
+<th>Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01</td>
+<td><code>app.py</code> → <code>realtime.py</code></td>
+<td>Missing session location defaults to <code>(0.0, 0.0)</code>; local providers receive this as a usable location</td>
+<td>Refuse geographic refresh for aircraft, military, vessels, infrastructure, cameras, map layers and local FIRMS; retain stale data and report <code>Location Required</code>. Permit global satellites, earthquakes and worldwide FIRMS</td>
+<td>Missing-location dispatch test</td>
+</tr>
+<tr>
+<td>C02</td>
+<td><code>sources.py:AisStreamLive.fetch_positions</code></td>
+<td>Clamping longitude loses coverage at the ±180° meridian</td>
+<td>Split across two valid AIS north-west/south-east bounding boxes</td>
+<td>Positive and negative antimeridian subscription tests</td>
+</tr>
+<tr>
+<td>C03</td>
+<td><code>sources.py:OpenSkyLive.fetch_states</code></td>
+<td>Single clamped bbox loses coverage at date line</td>
+<td>Issue two valid WGS84 <code>lamin/lomin/lamax/lomax</code> requests; deduplicate state vectors by ICAO24</td>
+<td>Two-request OpenSky test</td>
+</tr>
+<tr>
+<td>C04</td>
+<td><code>realtime.py:fetch_fires</code></td>
+<td>Local FIRMS bbox is clipped at date line</td>
+<td>Split into two <code>west,south,east,north</code> Area API requests and merge detection records</td>
+<td>Both date-line FIRMS tests</td>
+</tr>
+<tr>
+<td>C05</td>
+<td><code>fetchers.py:Firms.fetch</code></td>
+<td>Default <code>mode='area'</code> combined with <code>source=''</code> cannot satisfy mandatory <code>SOURCE</code></td>
+<td>Set <code>source='VIIRS_NOAA21_NRT'</code>, which NASA documents</td>
+<td>Default-source AST test</td>
+</tr>
+<tr>
+<td>C06</td>
+<td><code>fetchers.py:NearbyObjects.fetch</code>, <code>app.py</code></td>
+<td>Default close-approach dispatch used empty dates and raised before making its default request</td>
+<td>Use JPL CAD's documented <code>date-min=now</code> and <code>date-max=+60</code>; mirror in UI</td>
+<td>CAD default-argument test</td>
+</tr>
+<tr>
+<td>C07</td>
+<td><code>fetchers.py:NearbyObjects</code>, <code>app.py</code></td>
+<td>JPL NHATS integer enum filters <code>dv</code>/<code>h</code> were sent as floats (<code>6.0</code>/<code>26.0</code>); UI permitted values outside documented sets</td>
+<td>Integer defaults and provider-defined allowed values for dv, dur, stay, launch, h, occ; constrain UI</td>
+<td>NHATS default and contract tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-defaults-checked-against-official-provider-references">Other defaults checked against official provider references<a class="headerlink" href="#other-defaults-checked-against-official-provider-references" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Provider / method</th>
+<th>Application default</th>
+<th>Official contract conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIS Stream</td>
+<td><code>APIKey</code>, <code>BoundingBoxes</code>, position message filters, 15s sample</td>
+<td>Required fields present; API uses latitude-longitude corner pairs and event-driven messages. <a href="https://www.aisstream.io/documentation/">Docs</a></td>
+</tr>
+<tr>
+<td>OpenSky states/all</td>
+<td><code>radius_degrees=2.0</code></td>
+<td>Four bbox parameters use decimal-degree WGS84 bounds; a 2° radius is a client search preference. <a href="https://openskynetwork.github.io/opensky-api/rest.html">Docs</a></td>
+</tr>
+<tr>
+<td>FIRMS Area</td>
+<td><code>VIIRS_NOAA21_NRT</code>, <code>world</code> or local bbox, <code>day_range=1</code></td>
+<td>Supported source; <code>DAY_RANGE</code> is 1–5; bounding order west,south,east,north. <a href="https://firms.modaps.eosdis.nasa.gov/api/area">Docs</a></td>
+</tr>
+<tr>
+<td>FIRMS data availability</td>
+<td><code>sensor='ALL'</code></td>
+<td><code>ALL</code> is an allowed sensor. <a href="https://firms.modaps.eosdis.nasa.gov/api/data_availability">Docs</a></td>
+</tr>
+<tr>
+<td>JPL CAD</td>
+<td><code>now</code>, <code>+60</code>, <code>10LD</code>, <code>Earth</code>, <code>date</code>, <code>limit=20</code></td>
+<td>Relative date tokens, distance unit, body and sort all documented. <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">Docs</a></td>
+</tr>
+<tr>
+<td>JPL NHATS</td>
+<td><code>dv=6</code>, <code>dur=360</code>, <code>stay=8</code>, <code>launch='2020-2045'</code>, <code>h=26</code>, <code>occ=7</code></td>
+<td>All allowed documented integer/enum values. <a href="https://ssd-api.jpl.nasa.gov/doc/nhats.html">Docs</a></td>
+</tr>
+<tr>
+<td>NASA EONET v3</td>
+<td><code>status='open'</code>, <code>limit=20</code>, <code>days=30</code></td>
+<td>All supported query values and filters. <a href="https://eonet.gsfc.nasa.gov/docs/v3">Docs</a></td>
+</tr>
+<tr>
+<td>Google Search</td>
+<td><code>results=10</code>, <code>start=1</code>, <code>safe='off'</code></td>
+<td>Results 1–10, start 1-based, safe=off supported. <a href="https://developers.google.com/custom-search/v1/reference/rest/v1/cse/list">Docs</a></td>
+</tr>
+<tr>
+<td>Google Directions</td>
+<td><code>mode='driving'</code></td>
+<td>Documented default travel mode. <a href="https://developers.google.com/maps/documentation/directions/get-directions">Docs</a></td>
+</tr>
+<tr>
+<td>Google Weather</td>
+<td><code>unitsSystem=METRIC</code>, <code>languageCode=en</code>, <code>hours=24</code>, <code>days=5</code></td>
+<td>Hours 1–240; days 1–10; METRIC and en supported. Note hours over 24 may require pagination to return all records. <a href="https://developers.google.com/maps/documentation/weather/reference/rest">Docs</a></td>
+</tr>
+<tr>
+<td>The News API</td>
+<td><code>endpoint='all'</code>, <code>language='en'</code>, <code>limit=10</code>, <code>include_similar=True</code></td>
+<td>Published supported endpoint, language, limit and similarity flag. <a href="https://www.thenewsapi.com/documentation">Docs</a></td>
+</tr>
+<tr>
+<td>Open-Meteo</td>
+<td><code>zone='auto'</code></td>
+<td><code>timezone=auto</code> is supported. <a href="https://open-meteo.com/en/docs">Docs</a></td>
+</tr>
+<tr>
+<td>NOAA CO-OPS</td>
+<td><code>datum='MLLW'</code>, <code>units='metric'</code>, <code>time_zone='gmt'</code>, <code>interval='hilo'</code></td>
+<td>Valid for applicable tidal products; specific station and dates remain mandatory caller inputs. <a href="https://api.tidesandcurrents.noaa.gov/api/prod/">Docs</a></td>
+</tr>
+<tr>
+<td>Census ACS</td>
+<td><code>year='2022'</code>, <code>dataset='acs/acs5'</code>, <code>fields='NAME,B01001_001E'</code></td>
+<td>The dataset and variable names exist; API key/permissions depend on current endpoint policy. <a href="https://api.census.gov/data/2022/acs/acs5/variables.html">Docs</a></td>
+</tr>
+<tr>
+<td>Overpass</td>
+<td><code>around:radius_meters,latitude,longitude</code></td>
+<td>Radius is in meters; coordinates are latitude then longitude. <a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL">Docs</a></td>
+</tr>
+<tr>
+<td>Anthropic Claude</td>
+<td><code>claude-sonnet-4-6</code></td>
+<td>Supported active model at review. <a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations">Docs</a></td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td><code>mistral-large-latest</code></td>
+<td>Supported model alias; provider tracks latest alias versions. <a href="https://docs.mistral.ai/models/mistral-large-latest">Docs</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Argument sentinel policy:</strong> An empty ZIP code, station ID, model prompt or geographic
+selector is not inherently a valid API default. Existing <code>throw_if</code> guards in the
+underlying mandatory-argument methods reject these before sending an outbound request.
+The audit does not invent a ZIP code, station identifier or coordinates to make every
+optional dispatcher signature callable without user input.</p>
+<h2 id="client-and-entrypoint-inventory">Client and entrypoint inventory<a class="headerlink" href="#client-and-entrypoint-inventory" title="Permanent link">&para;</a></h2>
+<p>The table includes all provider wrapper classes found in the primary request modules,
+including the constructor/dispatcher entrypoint where available. A source-inventoried
+entry is <strong>not</strong> a claim that every combination of caller arguments has been checked.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Provider class</th>
+<th>Primary API entrypoint / signature</th>
+<th>Review</th>
+<th>Documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Fetcher</code></td>
+<td><code>188: def fetch( self, query: str, url:str, time: int=10 ) -&gt; Result \| None:</code></td>
+<td>Source-inventoried</td>
+<td>Provider-specific documentation not located</td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>WebFetcher</code></td>
+<td><code>275: def fetch( self, url: str, time: int=10 ) -&gt; List[ Document ]:</code></td>
+<td>Source-inventoried</td>
+<td>Provider-specific documentation not located</td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>WebCrawler</code></td>
+<td><code>852: def fetch( self, url: str, time: int=10 ) -&gt; Result \| None:</code></td>
+<td>Source-inventoried</td>
+<td>Provider-specific documentation not located</td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>ArXiv</code></td>
+<td><code>1004: def fetch( self, question: str, max_documents: Optional[ int ]=None, full_documents: Optional[ bool ]=None, include_metadata: Optional[ bool ]=None ) -&gt; List[ Document ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://info.arxiv.org/help/api/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GoogleDrive</code></td>
+<td><code>1153: def fetch( self, question: str, folder_id: str='root', results: int=10, template: str='gdrive-query', mime_type: Optional[ str ]=None, mode: str='documents' ) -&gt; List[ Document ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://developers.google.com/workspace/drive/api/reference/rest/v3">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Wikipedia</code></td>
+<td><code>1301: def fetch( self, question: str, language: Optional[ str ]=None, max_documents: Optional[ int ]=None, include_metadata: Optional[ bool ]=None ) -&gt; List[ Document ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.mediawiki.org/wiki/API:Main_page">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>TheNews</code></td>
+<td><code>1437: def fetch( self, endpoint: str='all', query: str='', language: str='en', categories: str='', exclude_categories: str='', locale: str='', domains: str='', exclude_domains: str='', source_ids: str='', exclude_source_ids: str='', published_after: str='', published_before: str='', pu</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://www.thenewsapi.com/documentation">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GoogleSearch</code></td>
+<td><code>1712: def fetch( self, keywords: str, results: int=10, start: int=1, exact_terms: str='', exclude_terms: str='', file_type: str='', date_restrict: str='', gl: str='', lr: str='', safe: str='off', search_type: str='', site_search: str='', site_search_filter: str='', sort: str='', img_si</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://developers.google.com/custom-search/v1/reference/rest/v1/cse/list">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GoogleMaps</code></td>
+<td><code>2073: def request_directions( self, origin: str, destination: str, mode: str='driving' ) -&gt; str \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://developers.google.com/maps/documentation/directions/get-directions">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GoogleWeather</code></td>
+<td><code>2343: def request( self, path: str, params: Dict[ str, Any ], time: int=10 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://developers.google.com/maps/documentation/weather/reference/rest">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>NavalObservatory</code></td>
+<td><code>2776: def fetch( self, mode: str='celnav', date_value: str='', time_value: str='', latitude: float=0.0, longitude: float=0.0, location_label: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://aa.usno.navy.mil/data/api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>SatelliteCenter</code></td>
+<td><code>3066: def fetch( self, mode: str='observatories', query: str='', start_time: str='', end_time: str='', coordinate_systems: str='gse', resolution_factor: int=1, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://sscweb.gsfc.nasa.gov/WebServices/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>EarthObservatory</code></td>
+<td><code>3461: def fetch( self, mode: str='events', status: str='open', category: str='', source: str='', limit: int=20, days: int=30, start_date: str='', end_date: str='', time: int=20 ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://eonet.gsfc.nasa.gov/docs/v3">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GlobalImagery</code></td>
+<td><code>3665: def fetch_map_services( self ) -&gt; Image.Image:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://nasa-gibs.github.io/gibs-api-docs/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>NearbyObjects</code></td>
+<td><code>4255: def fetch( self, mode: str='close_approaches', start_date: str='now', end_date: str='+60', query: str='', query_type: str='sstr', dist_max: str='10LD', body: str='Earth', sort: str='date', limit: int=20, dv: int=6, dur: int=360, stay: int=8, launch: str='2020-2045', h: int=26,</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>OpenScience</code></td>
+<td><code>4760: def fetch( self, mode: str='dataset', query: str='', accession: str='', format_value: str='json', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://visualization.osdr.nasa.gov/biodata/api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>SpaceWeather</code></td>
+<td><code>5122: def fetch( self, mode: str='cme', start_date: str='', end_date: str='', time: int=20, location: str='ALL', catalog: str='ALL', notification_type: str='all', most_accurate_only: bool=True, complete_entry_only: bool=True, speed: int=0, half_angle: int=0, keyword: str='',</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://api.nasa.gov/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>AstroCatalog</code></td>
+<td><code>5604: def fetch( self, mode: str='object_query', query: str='', quantity: str='', attributes: str='', arguments: str='', ra: str='', dec: str='', radius: int=2, data_format: str='json', time: int=20 ) -&gt; Any:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://api.astrocats.space/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>AstroQuery</code></td>
+<td><code>5967: def fetch( self, mode: str='object_search', query: str='', ra: str='', dec: str='', radius: float=0.5, radius_unit: str='deg', row_limit: int=100 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://astroquery.readthedocs.io/en/latest/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>StarMap</code></td>
+<td><code>6527: def fetch( self, mode: str='object_link', query: str='', ra: float=0.0,</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.sky-map.org/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GovData</code></td>
+<td><code>7095: def fetch( self, mode: str='search', query: str='', page_size: int=10, offset_mark: str='*', sort_field: str='score', sort_order: str='DESC', package_id: str='', collection: str='', start_date: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://api.govinfo.gov/docs/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>StarChart</code></td>
+<td><code>7793: def fetch( self, mode: str='object_chart', query: str='', ra: float=0.0, dec: float=0.0, zoom: int=5, image_source: str='DSS2', box_color: str='yellow', show_box: bool=True, show_grid: bool=True, show_lines: bool=True, show_boundaries: bool=True,</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.sky-map.org/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Congress</code></td>
+<td><code>8846: def fetch( self, mode: str='congresses', congress: int=0, bill_type: str='', bill_number: int=0, law_type: str='', law_number: int=0, report_type: str='', report_number: int=0, offset: int=0, limit: int=20, sort: str='updateDate+desc', from_date_time: str='',</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://github.com/LibraryOfCongress/api.congress.gov">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>InternetArchive</code></td>
+<td><code>9274: def fetch( self, keywords: str, fields: List[ str ] \| None = None, rows: int=10, page: int=1, sort: str='downloads desc', media_type: str='', collection: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://archive.org/developers/search.html">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>OpenWeather</code></td>
+<td><code>9961: def fetch( self, location: str, mode: str='current', zone: str='auto', forecast_days: int=7, past_days: int=0, count: int=10 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://open-meteo.com/en/docs">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>HistoricalWeather</code></td>
+<td><code>10474: def fetch( self, location: str, date: dt.date, zone: str='auto', count: int=10 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://open-meteo.com/en/docs/historical-weather-api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Grokipedia</code></td>
+<td><code>10918: def fetch( self, mode: str='search', query: str='', page: str='', limit: int=12, offset: int=0, include_content: bool=True ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://grokipedia.com/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GoogleGeocoding</code></td>
+<td><code>11445: def fetch( self, mode: str='forward', query: str='', latitude: float=0.0, longitude: float=0.0, place_id: str='', language: str='en', region: str='', result_type: str='', location_type: str='', time: int=10, api_key: Optional[ str ] = None ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://developers.google.com/maps/documentation/geocoding/requests-geocoding">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>CensusData</code></td>
+<td><code>12011: def fetch( self, mode: str='variables', year: str='2022', dataset: str='acs/acs5', fields: str='NAME,B01001_001E', geography_for: str='state:*', geography_in: str='', predicates: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://api.census.gov/data/2022/acs/acs5/variables.html">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Socrata</code></td>
+<td><code>12498: def fetch( self, mode: str='rows', domain: str='data.cdc.gov', dataset_id: str='', select: str='', where: str='', order: str='', group: str='', limit: int=25, offset: int=0, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://dev.socrata.com/docs/queries/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>HealthData</code></td>
+<td><code>12989: def fetch( self, mode: str='rows', domain: str='healthdata.gov', dataset_id: str='', select: str='', where: str='', order: str='', group: str='', limit: int=25, offset: int=0, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://dev.socrata.com/docs/queries/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>GlobalHealthData</code></td>
+<td><code>13396: def fetch( self, mode: str='indicator_registry', query_path: str='', fmt: str='json', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.who.int/data/gho/info/gho-odata-api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>UnitedNations</code></td>
+<td><code>13738: def fetch( self, mode: str='datasets', query_path: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://unstats.un.org/sdgapi/swagger/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>WorldPopulation</code></td>
+<td><code>14156: def fetch( self, mode: str='catalog', query: str='', asset_path: str='', page: int=1, page_size: int=25, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.worldpop.org/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Wonder</code></td>
+<td><code>14568: def fetch( self, mode: str='metadata_template', dataset_id: str='D76', request_xml: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://wonder.cdc.gov/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>USGSEarthquakes</code></td>
+<td><code>15184: def fetch( self, mode: str='feed', feed: str='all_day.geojson', start_date: str='', end_date: str='', min_magnitude: float=1.0, max_magnitude: float=10.0, limit: int=25, order_by: str='time', event_type: str='earthquake', latitude: float \| None = None, longitude: float \| None =</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>USGSWaterData</code></td>
+<td><code>16149: def fetch( self, mode: str='monitoring-locations', monitoring_location_id: str='', state_code: str='', county_code: str='', site_type: str='', parameter_code: str='', limit: int=25, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://api.waterdata.usgs.gov/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>USGSTheNationalMap</code></td>
+<td><code>16822: def fetch( self, mode: str='products', dataset: str='', q: str='', bbox: str='', prod_formats: str='', max_items: int=25, offset: int=0, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://tnmaccess.nationalmap.gov/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>USGSScienceBase</code></td>
+<td><code>17486: def fetch( self, mode: str='items', q: str='', item_id: str='', max_items: int=25, offset: int=0, fields: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.sciencebase.gov/catalog/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>AirNow</code></td>
+<td><code>18195: def fetch( self, mode: str='current-zip', zip_code: str='', latitude: float \| None = None, longitude: float \| None = None, date: str='', distance: int=25, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://docs.airnowapi.org/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>ClimateData</code></td>
+<td><code>18824: def fetch( self, mode: str='datasets', keyword: str='', dataset: str='', start_date: str='', end_date: str='', stations: str='', data_types: str='', limit: int=25, offset: int=0, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>EoNet</code></td>
+<td><code>19447: def fetch( self, mode: str='events', source: str='', category: str='', status: str='open', limit: int=25, days: int=30, start_date: str='', end_date: str='', bbox: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://eonet.gsfc.nasa.gov/docs/v3">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>EnviroFacts</code></td>
+<td><code>19999: def fetch( self, table_name: str='TRI_FACILITY', state_code: str='', facility_name: str='', limit: int=25, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.epa.gov/enviro/envirofacts-data-service-api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>TidesAndCurrents</code></td>
+<td><code>20666: def fetch( self, mode: str='water-level', station_id: str='', begin_date: str='', end_date: str='', datum: str='MLLW', units: str='metric', time_zone: str='gmt', interval: str='hilo', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://api.tidesandcurrents.noaa.gov/api/prod/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>UvIndex</code></td>
+<td><code>21310: def fetch( self, mode: str='daily-zip', zip_code: str='', city: str='', state: str='', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://www.epa.gov/sunsafety/uv-index-api">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>PurpleAir</code></td>
+<td><code>21988: def fetch( self, mode: str='sensors', sensor_index: Optional[ int ]=None, nwlng: float \| None = None, nwlat: float \| None = None, selng: float \| None = None, selat: float \| None = None, location_type: int=0, max_age: int=0, modified_since: int=0, time: int=20 ) -&gt; Dict[ str,</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://api.purpleair.com/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>OpenAQ</code></td>
+<td><code>22654: def fetch( self, mode: str='locations', location_id: Optional[ int ]=None, country_id: Optional[ int ]=None, coordinates: str='', radius: int=25000, providers_id: str='', parameters_id: str='', limit: int=25, page: int=1, time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://docs.openaq.org/">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>Firms</code></td>
+<td><code>23242: def fetch( self, mode: str='area', source: str='VIIRS_NOAA21_NRT', area_coordinates: str='world', day_range: int=1, date: str='', sensor: str='ALL', time: int=20 ) -&gt; Dict[ str, Any ] \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://firms.modaps.eosdis.nasa.gov/api/area">Reference</a></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td><code>OpenSky</code></td>
+<td><code>23806: def fetch( self, mode: str='states_bbox', icao24: str='', airport: str='', begin: Optional[ int ]=None, end: Optional[ int ]=None, time_value: Optional[ int ]=None, lamin: float \| None = None, lomin: float \| None = None, lamax: float \| None = None, lomax: float \| None = None,</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://openskynetwork.github.io/opensky-api/rest.html">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>OpenSkyLive</code></td>
+<td><code>169: def fetch_states( self, latitude: float, longitude: float, radius_degrees: float=2.0 ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://openskynetwork.github.io/opensky-api/rest.html">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>AdsbLolMilitary</code></td>
+<td><code>293: def fetch_military( self, latitude: float, longitude: float, radius_nm: float=250.0 ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://api.adsb.lol/">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>AisStreamLive</code></td>
+<td><code>388: def fetch_positions( self, latitude: float, longitude: float, radius_degrees: float=2.0, max_messages: int=100, duration_seconds: float=3.0 ) -&gt; List[ Dict[ str, Any ] ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://www.aisstream.io/documentation/">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>CelesTrakLive</code></td>
+<td><code>580: def fetch_group( self, group: str, limit: int=250 ) -&gt; List[ Dict[ str, Any ] ]:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://celestrak.org/NORAD/documentation/gp-data-formats.php">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>OverpassClient</code></td>
+<td><code>728: def execute( self, query: str ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>OverpassInfrastructure</code></td>
+<td><code>859: def fetch_infrastructure( self, latitude: float, longitude: float, radius_km: float, categories: List[ str ], max_results: int ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>OverpassCameras</code></td>
+<td><code>1010: def fetch_cameras( self, latitude: float, longitude: float, radius_km: float, categories: List[ str ], max_results: int ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL">Reference</a></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td><code>OverpassMapLayers</code></td>
+<td><code>1174: def fetch_features( self, latitude: float, longitude: float, radius_km: float, categories: List[ str ], max_results: int ) -&gt; Dict[ str, Any ]:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL">Reference</a></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td><code>Grok</code></td>
+<td><code>771: def fetch( self, query: str, model: str='grok-4-fast-reasoning', temperature: float=0.7, max_tokens: int=2048, top_p: float=1.0, seed: int \| None=None, system: str=None, response_format: str=None, reasoning_effort: str=None, web_search: bool=False, search_domains: Any=None, stop</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://docs.x.ai/developers/models">Reference</a></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td><code>Gemini</code></td>
+<td><code>1575: def fetch( self, prompt: str, model: str='gemini-2.5-flash', temperature: float=0.7, max_tokens: int=2048, top_p: float=1.0, top_k: int \| None=None, candidate_count: int=1, seed: int \| None=None, system: str=None, response_format: str=None, stop_sequences: Any=None,</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://ai.google.dev/gemini-api/docs/models">Reference</a></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td><code>Claude</code></td>
+<td><code>2009: def fetch( self, query: str, model: str='claude-sonnet-4-6', temperature: float=0.7, max_tokens: int=2048, top_p: float=1.0, top_k: int \| None=None, system: str=None, stop_sequences: List[ str ]=None, thinking: bool=False, thinking_budget: int \| None=None, web_search: bool=Fals</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://docs.anthropic.com/en/docs/about-claude/models">Reference</a></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td><code>Mistral</code></td>
+<td><code>2366: def fetch( self, query: str, model: str='mistral-large-latest', temperature: float=0.7, max_tokens: int=1024, top_p: float=1.0, seed: int \| None=None, safe_mode: bool=False, system: str=None ) -&gt; str \| None:</code></td>
+<td>Documentation cross-checked</td>
+<td><a href="https://docs.mistral.ai/models/">Reference</a></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td><code>Chat</code></td>
+<td><code>2985: def fetch( self, prompt: str, model: str='gpt-5-mini', temperature: float=0.7, max_tokens: int=1024, top_p: float=1.0, seed: int \| None=None, system: str=None, response_format: str \| Dict[ str, Any ] = None, reasoning_effort: str=None, web_search: bool=False, search_domains: An</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://platform.openai.com/docs/models">Reference</a></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td><code>Map</code></td>
+<td><code>249: def request( self, endpoint: str, params: Dict[ str, str ] ) -&gt; Dict \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://developers.google.com/maps/documentation/maps-static/start">Reference</a></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td><code>Geocoder</code></td>
+<td>Indirect/constructor-only</td>
+<td>Source-inventoried</td>
+<td><a href="https://developers.google.com/maps/documentation/geocoding/requests-geocoding">Reference</a></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td><code>Place</code></td>
+<td>Indirect/constructor-only</td>
+<td>Source-inventoried</td>
+<td><a href="https://developers.google.com/maps/documentation/places/web-service/search-text">Reference</a></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td><code>Timezone</code></td>
+<td><code>1534: def lookup( self, lat: float, lng: float ) -&gt; Dict \| None:</code></td>
+<td>Source-inventoried</td>
+<td><a href="https://developers.google.com/maps/documentation/timezone/requests-timezone">Reference</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="direct-http-and-sdk-call-site-inventory">Direct HTTP and SDK call-site inventory<a class="headerlink" href="#direct-http-and-sdk-call-site-inventory" title="Permanent link">&para;</a></h2>
+<p>This enumerates explicit outgoing operations by source location. Some wrappers issue
+multiple requests per logical operation (pagination, retry, split geographic bounds).</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align: right;">Line</th>
+<th>Owning class</th>
+<th>Outbound call expression (abbreviated)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">375</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">409</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">444</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">486</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">520</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">555</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">589</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">623</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">657</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">691</td>
+<td><code>WebFetcher</code></td>
+<td><code>self.response = requests.get( self.uri, timeout=10 )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">905</td>
+<td><code>WebCrawler</code></td>
+<td><code>response = requests.get( self.raw_url, headers=self.headers, timeout=self.timeout )</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">1613</td>
+<td><code>TheNews</code></td>
+<td><code>self.response = requests.get( url=request_url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">1843</td>
+<td><code>GoogleSearch</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">1951</td>
+<td><code>GoogleMaps</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">2006</td>
+<td><code>GoogleMaps</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">2060</td>
+<td><code>GoogleMaps</code></td>
+<td><code>self.response = requests.post( url=self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">2111</td>
+<td><code>GoogleMaps</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">2380</td>
+<td><code>GoogleWeather</code></td>
+<td><code>self.response = requests.get( url=request_url, params=request_params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">2760</td>
+<td><code>NavalObservatory</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3051</td>
+<td><code>SatelliteCenter</code></td>
+<td><code>self.response = requests.get( url=request_url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3310</td>
+<td><code>EarthObservatory</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3355</td>
+<td><code>EarthObservatory</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3394</td>
+<td><code>EarthObservatory</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3440</td>
+<td><code>EarthObservatory</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3733</td>
+<td><code>GlobalImagery</code></td>
+<td><code>self.response = requests.get( self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">3950</td>
+<td><code>NearbyObjects</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4029</td>
+<td><code>NearbyObjects</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4105</td>
+<td><code>NearbyObjects</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4180</td>
+<td><code>NearbyObjects</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4235</td>
+<td><code>NearbyObjects</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4596</td>
+<td><code>OpenScience</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4638</td>
+<td><code>OpenScience</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4683</td>
+<td><code>OpenScience</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">4734</td>
+<td><code>OpenScience</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">5092</td>
+<td><code>SpaceWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">5468</td>
+<td><code>AstroCatalog</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">6274</td>
+<td><code>StarMap</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">6380</td>
+<td><code>StarMap</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">6489</td>
+<td><code>StarMap</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">6948</td>
+<td><code>GovData</code></td>
+<td><code>self.response = requests.post(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">7003</td>
+<td><code>GovData</code></td>
+<td><code>self.response = requests.get( url=self.url, params=self.params, headers=self.headers,</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">7068</td>
+<td><code>GovData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">7478</td>
+<td><code>StarChart</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8382</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8465</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8535</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8605</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8674</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8751</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">8820</td>
+<td><code>Congress</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">9339</td>
+<td><code>InternetArchive</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">9671</td>
+<td><code>OpenWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">9757</td>
+<td><code>OpenWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">9843</td>
+<td><code>OpenWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">9929</td>
+<td><code>OpenWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">10351</td>
+<td><code>HistoricalWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">10442</td>
+<td><code>HistoricalWeather</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">10838</td>
+<td><code>Grokipedia</code></td>
+<td><code>_results = self.client.search(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">10894</td>
+<td><code>Grokipedia</code></td>
+<td><code>_result = self.client.get_page(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">11222</td>
+<td><code>GoogleGeocoding</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">11897</td>
+<td><code>CensusData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">11983</td>
+<td><code>CensusData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">12371</td>
+<td><code>Socrata</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">12470</td>
+<td><code>Socrata</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">12862</td>
+<td><code>HealthData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">12961</td>
+<td><code>HealthData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">13294</td>
+<td><code>GlobalHealthData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">13363</td>
+<td><code>GlobalHealthData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">13646</td>
+<td><code>UnitedNations</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">13705</td>
+<td><code>UnitedNations</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">13996</td>
+<td><code>WorldPopulation</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">14063</td>
+<td><code>WorldPopulation</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">14123</td>
+<td><code>WorldPopulation</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">14537</td>
+<td><code>Wonder</code></td>
+<td><code>self.response = requests.post(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">15027</td>
+<td><code>USGSEarthquakes</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">15145</td>
+<td><code>USGSEarthquakes</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">15558</td>
+<td><code>USGSWaterData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">16446</td>
+<td><code>USGSTheNationalMap</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">17094</td>
+<td><code>USGSScienceBase</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">17797</td>
+<td><code>AirNow</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">18496</td>
+<td><code>ClimateData</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">19107</td>
+<td><code>EoNet</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">19782</td>
+<td><code>EnviroFacts</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">20255</td>
+<td><code>TidesAndCurrents</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">20943</td>
+<td><code>UvIndex</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">21643</td>
+<td><code>PurpleAir</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">22317</td>
+<td><code>OpenAQ</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">22959</td>
+<td><code>Firms</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">23501</td>
+<td><code>OpenSky</code></td>
+<td><code>response = requests.post(</code></td>
+</tr>
+<tr>
+<td><code>fetchers.py</code></td>
+<td style="text-align: right;">23587</td>
+<td><code>OpenSky</code></td>
+<td><code>self.response = requests.get(</code></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td style="text-align: right;">144</td>
+<td><code>OpenSkyLive</code></td>
+<td><code>self.response = requests.post( self.token_url, data=self.token_data,</code></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td style="text-align: right;">228</td>
+<td><code>OpenSkyLive</code></td>
+<td><code>self.response = requests.get( self.states_url, params=self.params,</code></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td style="text-align: right;">319</td>
+<td><code>AdsbLolMilitary</code></td>
+<td><code>self.response = requests.get( self.request_url, timeout=self.timeout )</code></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td style="text-align: right;">603</td>
+<td><code>CelesTrakLive</code></td>
+<td><code>self.response = requests.get( self.url, params=self.params, timeout=self.timeout )</code></td>
+</tr>
+<tr>
+<td><code>sources.py</code></td>
+<td style="text-align: right;">759</td>
+<td><code>OverpassClient</code></td>
+<td><code>self.response = requests.post( self.url,</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">1649</td>
+<td><code>Gemini</code></td>
+<td><code>self.response = self.client.models.generate_content( **self.params )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">2109</td>
+<td><code>Claude</code></td>
+<td><code>self.response = self.client.messages.create( **self.params )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">2416</td>
+<td><code>Mistral</code></td>
+<td><code>self.response = self.client.chat.complete( **self.params )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3086</td>
+<td><code>Chat</code></td>
+<td><code>self.response = self.client.responses.create( **self.request )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3177</td>
+<td><code>Chat</code></td>
+<td><code>self.response = self.client.images.generate( model='gpt-image-1',</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3240</td>
+<td><code>Chat</code></td>
+<td><code>self.response = self.client.responses.create( model=self.model, input=self.input )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3276</td>
+<td><code>Chat</code></td>
+<td><code>uploaded = self.client.files.create( file=stream, purpose='assistants' )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3293</td>
+<td><code>Chat</code></td>
+<td><code>self.response = self.client.responses.create( model=self.model, input=self.messages )</code></td>
+</tr>
+<tr>
+<td><code>generators.py</code></td>
+<td style="text-align: right;">3376</td>
+<td><code>Chat</code></td>
+<td><code>self.response = self.client.responses.create( **self.request )</code></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td style="text-align: right;">1327</td>
+<td><code>Place</code></td>
+<td><code>self.details = self.maps.request( 'place/details/json', self.request ).get( 'result', { } )</code></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td style="text-align: right;">1375</td>
+<td><code>Place</code></td>
+<td><code>self.search = self.maps.request( 'place/textsearch/json', self.params )</code></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td style="text-align: right;">1388</td>
+<td><code>Place</code></td>
+<td><code>self.details = self.maps.request( 'place/details/json', self.request ).get( 'result', { } )</code></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td style="text-align: right;">1425</td>
+<td><code>Place</code></td>
+<td><code>self.search = self.maps.request( 'place/textsearch/json', self.params )</code></td>
+</tr>
+<tr>
+<td><code>mapping.py</code></td>
+<td style="text-align: right;">1561</td>
+<td><code>Timezone</code></td>
+<td><code>self.data = self.maps.request( 'timezone/json', { 'location': f'{self.latitude},{self.longitude}',</code></td>
+</tr>
+<tr>
+<td><code>embedders.py</code></td>
+<td style="text-align: right;">196</td>
+<td><code>LocalEmbeddings</code></td>
+<td><code>self.response = self.client.create_embedding( self.texts )</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="merge-and-provider-validation">Merge and provider validation<a class="headerlink" href="#merge-and-provider-validation" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Run the complete repository test suite with the project's standard CI environment.</li>
+<li>Verify zero-location refresh reports Location Required for each local layer, while
+   satellites, earthquakes and FIRMS World mode remain callable.</li>
+<li>Verify normal and date-line AIS, OpenSky and FIRMS request parameters using the
+   captured outbound request structure; never log API keys.</li>
+<li>Verify FIRMS data availability and API key privileges, OpenSky OAuth/rate limits,
+   and AIS subscription status in a credentialed integration environment.</li>
+<li>Distinguish empty geographic samples from rejected requests; do not infer that
+   empty public OSM results imply there are no objects in the physical world.</li>
+<li>Record any provider contract not confirmed in a live integration as <strong>unverified</strong>;
+   do not promote source-level assumptions to successful API validation.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.code.select", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/js/iyrin.js"></script>
+      
+    
+  </body>
+</html>

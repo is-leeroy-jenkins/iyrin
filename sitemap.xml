@@ -2,110 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/api-default-contract-audit-2026-11-21/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/architecture/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/configuration/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/development/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/getting-started/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world-api-contract-review/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world-provider-remediation/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/processing/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/realtime-mode-layout/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/static-map-street-earth-tabs/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/api/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/api/geospatial/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/api/live-world/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/api/processing/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world/agent-tools/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world/analysis/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world/history/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/live-world/layers/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/artificial-intelligence/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/astronomical-data/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/celestial-map/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/data-management/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/document-data/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/environmental-data/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/file-upload/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/geological-data/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/geoscience-data/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/interactive-map/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/mapping-tools/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/public-health/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/site-crawler/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://is-leeroy-jenkins.github.io/Iyrin/user-guide/weather-data/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
 </urlset>
