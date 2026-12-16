@@ -32,8 +32,8 @@ theme:
   font:
     text: Roboto
     code: Roboto Mono
-  icon:
-    logo: resources/images/favicon.ico
+  logo: assets/images/favicon.ico
+  favicon: assets/images/favicon.ico
 
 plugins:
   - search
