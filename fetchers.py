@@ -22429,32 +22429,19 @@ class OpenSky( Fetcher ):
 			if self.client_id is not None:
 				self.access_token = self.get_token( self.client_id, self.client_secret )
 				request_headers[ 'Authorization' ] = f'Bearer {self.access_token}'
-			clean_params = {
-				key: value for key, value in self.params.items( )
-				if value is not None and value != ''
-			}
-			
-			self.response = requests.get(
-				self.url,
-				params=clean_params,
-				headers=request_headers,
-				timeout=self.timeout,
-			)
-			
+			clean_params = { key: value for key, value in self.params.items( ) if
+				value is not None and value != '' }
+			self.response = requests.get( self.url, params=clean_params, headers=request_headers,
+				timeout=self.timeout, )
 			if self.response.status_code == 404:
 				return [ ] if '/flights/' in self.endpoint else { }
-			
 			self.response.raise_for_status( )
 			return self.response.json( )
-		
 		except Exception as exc:
 			exception = Error( exc )
 			exception.module = 'fetchers'
 			exception.cause = 'OpenSky'
-			exception.method = (
-					'request( self, endpoint: str, params: Dict[ str, Any ], '
-					'client_id: str | None=None, client_secret: str | None=None ) -> Any'
-			)
+			exception.method = 'request( self, **args ) -> Any'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -22479,44 +22466,28 @@ class OpenSky( Fetcher ):
 		try:
 			self.payload = payload
 			if not self.payload:
-				return {
-						'mode': 'states_bbox',
-						'time': None,
-						'count': 0,
-						'items': [ ],
-				}
-			
+				return { 'mode': 'states_bbox', 'time': None, 'count': 0, 'items': [ ], }
 			rows = self.payload.get( 'states' ) or [ ]
 			items: List[ Dict[ str, Any ] ] = [ ]
-			
 			for row in rows:
-				items.append(
-					{
-							'icao24': row[ 0 ],
-							'callsign': (row[ 1 ] or '').strip( ) if len( row ) > 1 else '',
-							'origin_country': row[ 2 ] if len( row ) > 2 else None,
-							'time_position': row[ 3 ] if len( row ) > 3 else None,
-							'last_contact': row[ 4 ] if len( row ) > 4 else None,
-							'longitude': row[ 5 ] if len( row ) > 5 else None,
-							'latitude': row[ 6 ] if len( row ) > 6 else None,
-							'baro_altitude_m': row[ 7 ] if len( row ) > 7 else None,
-							'on_ground': row[ 8 ] if len( row ) > 8 else None,
-							'velocity_mps': row[ 9 ] if len( row ) > 9 else None,
-							'true_track_deg': row[ 10 ] if len( row ) > 10 else None,
-							'vertical_rate_mps': row[ 11 ] if len( row ) > 11 else None,
-							'geo_altitude_m': row[ 13 ] if len( row ) > 13 else None,
-							'squawk': row[ 14 ] if len( row ) > 14 else None,
-							'position_source': row[ 16 ] if len( row ) > 16 else None,
-							'category': row[ 17 ] if len( row ) > 17 else None,
-					}
-				)
-			
-			return {
-					'mode': 'states_bbox',
-					'time': self.payload.get( 'time' ),
-					'count': len( items ),
-					'items': items,
-			}
+				items.append( { 'icao24': row[ 0 ],
+					'callsign': (row[ 1 ] or '').strip( ) if len( row ) > 1 else '',
+					'origin_country': row[ 2 ] if len( row ) > 2 else None,
+					'time_position': row[ 3 ] if len( row ) > 3 else None,
+					'last_contact': row[ 4 ] if len( row ) > 4 else None,
+					'longitude': row[ 5 ] if len( row ) > 5 else None,
+					'latitude': row[ 6 ] if len( row ) > 6 else None,
+					'baro_altitude_m': row[ 7 ] if len( row ) > 7 else None,
+					'on_ground': row[ 8 ] if len( row ) > 8 else None,
+					'velocity_mps': row[ 9 ] if len( row ) > 9 else None,
+					'true_track_deg': row[ 10 ] if len( row ) > 10 else None,
+					'vertical_rate_mps': row[ 11 ] if len( row ) > 11 else None,
+					'geo_altitude_m': row[ 13 ] if len( row ) > 13 else None,
+					'squawk': row[ 14 ] if len( row ) > 14 else None,
+					'position_source': row[ 16 ] if len( row ) > 16 else None,
+					'category': row[ 17 ] if len( row ) > 17 else None, } )
+			return { 'mode': 'states_bbox', 'time': self.payload.get( 'time' ),
+				'count': len( items ), 'items': items, }
 		
 		except Exception as exc:
 			exception = Error( exc )
