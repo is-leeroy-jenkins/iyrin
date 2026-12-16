@@ -13992,36 +13992,22 @@ class WorldPopulation( Fetcher ):
 			self.mode = 'catalog'
 			self.url = self.base_url
 			self.params = { }
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
 				timeout=time )
 			self.response.raise_for_status( )
-			
 			content_type = str( self.response.headers.get( 'Content-Type', '' ) ).lower( )
 			
 			if 'application/json' in content_type:
 				self.payload = self.response.json( )
 			else:
-				self.payload = {
-						'html': self.response.text,
-				}
-			
-			return {
-					'mode': self.mode,
-					'url': self.response.url,
-					'params': self.params,
-					'data': self.payload,
-			}
+				self.payload = { 'html': self.response.text, }
+			return { 'mode': self.mode, 'url': self.response.url, 'params': self.params,
+				'data': self.payload, }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'WorldPopulation'
-			exception.method = (
-					'fetch_catalog( self, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_catalog( self, time: int=20 ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14052,44 +14038,26 @@ class WorldPopulation( Fetcher ):
 			self.mode = 'search'
 			self.query_text = (query or '').strip( )
 			self.url = f'{self.base_url}/search'
-			self.params = {
-					'page': page,
-					'page_size': page_size,
-			}
+			self.params = { 'page': page, 'page_size': page_size, }
 			
 			if self.query_text:
 				self.params[ 'q' ] = self.query_text
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
 				timeout=time )
 			self.response.raise_for_status( )
 			
 			content_type = str( self.response.headers.get( 'Content-Type', '' ) ).lower( )
-			
 			if 'application/json' in content_type:
 				self.payload = self.response.json( )
 			else:
-				self.payload = {
-						'text': self.response.text,
-				}
-			
-			return {
-					'mode': self.mode,
-					'url': self.response.url,
-					'params': self.params,
-					'data': self.payload,
-			}
+				self.payload = { 'text': self.response.text, }
+			return { 'mode': self.mode, 'url': self.response.url, 'params': self.params,
+				'data': self.payload, }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'WorldPopulation'
-			exception.method = (
-					'search_catalog( self, query: str="", page: int=1, '
-					'page_size: int=25, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'search_catalog( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14287,10 +14255,7 @@ class WorldPopulation( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'WorldPopulation'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -14339,11 +14304,8 @@ class Wonder( Fetcher ):
 		self.request_xml = ''
 		self.params = { }
 		self.payload = { }
-		self.headers = {
-				'Accept': 'application/xml, text/xml, text/plain',
-				'Content-Type': 'application/x-www-form-urlencoded',
-				'User-Agent': cfg.AGENTS,
-		}
+		self.headers = { 'Accept': 'application/xml, text/xml, text/plain',
+			'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': cfg.AGENTS, }
 		self.timeout = 20
 	
 	def __dir__( self ) -> List[ str ]:
@@ -14356,20 +14318,9 @@ class Wonder( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'mode',
-				'dataset_id',
-				'request_xml',
-				'params',
-				'payload',
-				'normalize_dataset_id',
-				'build_template',
-				'fetch_template',
-				'submit_query',
-				'fetch',
-				'create_schema',
-		]
+		return [ 'base_url', 'mode', 'dataset_id', 'request_xml', 'params', 'payload',
+			'normalize_dataset_id', 'build_template', 'fetch_template', 'submit_query', 'fetch',
+			'create_schema', ]
 	
 	def normalize_dataset_id( self, dataset_id: str ) -> str:
 		"""
@@ -14479,21 +14430,13 @@ class Wonder( Fetcher ):
 							'with a request_xml parameter and acceptance of data-use restrictions.'
 					),
 			}
-			
-			return {
-					'mode': self.mode,
-					'url': f'{self.base_url}/{self.dataset_id}',
-					'params': { 'dataset_id': self.dataset_id },
-					'data': self.payload,
-			}
+			return { 'mode': self.mode, 'url': f'{self.base_url}/{self.dataset_id}',
+				'params': { 'dataset_id': self.dataset_id }, 'data': self.payload, }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Wonder'
-			exception.method = (
-					'fetch_template( self, dataset_id: str="D76" ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_template( self, **args )  -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14528,40 +14471,21 @@ class Wonder( Fetcher ):
 			self.dataset_id = self.normalize_dataset_id( self.dataset_id )
 			self.request_xml = self.request_xml.strip( )
 			self.url = f'{self.base_url}/{self.dataset_id}'
-			
-			self.params = {
-					'request_xml': self.request_xml,
-					'accept_datause_restrictions': 'true',
-			}
-			
-			self.response = requests.post(
-				url=self.url,
-				data=self.params,
-				headers=self.headers,
+			self.params = { 'request_xml': self.request_xml,
+				'accept_datause_restrictions': 'true', }
+			self.response = requests.post( url=self.url, data=self.params, headers=self.headers,
 				timeout=time )
 			self.response.raise_for_status( )
-			
-			self.payload = {
-					'xml': self.response.text,
-			}
-			
-			return {
-					'mode': self.mode,
-					'url': self.url,
-					'params': {
-							'dataset_id': self.dataset_id,
-							'accept_datause_restrictions': 'true',
-					},
-					'data': self.payload,
-			}
+			self.payload = { 'xml': self.response.text, }
+			return { 'mode': self.mode, 'url': self.url,
+				'params': { 'dataset_id': self.dataset_id, 'accept_datause_restrictions':
+					'true', },
+				'data': self.payload, }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Wonder'
-			exception.method = (
-					'submit_query( self, dataset_id: str, request_xml: str, '
-					'time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'submit_query( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14590,28 +14514,19 @@ class Wonder( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'metadata_template').strip( ).lower( )
-			
 			if active_mode == 'metadata_template':
-				return self.fetch_template(
-					dataset_id=dataset_id )
+				return self.fetch_template( dataset_id=dataset_id )
 			
 			if active_mode == 'query_xml':
-				return self.submit_query(
-					dataset_id=dataset_id,
-					request_xml=request_xml,
+				return self.submit_query( dataset_id=dataset_id, request_xml=request_xml,
 					time=time )
 			
-			raise ValueError(
-				"mode must be one of: 'metadata_template', 'query_xml'."
-			)
+			raise ValueError( "mode must be one of: 'metadata_template', 'query_xml'." )
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Wonder'
-			exception.method = (
-					'fetch( self, mode: str="metadata_template", dataset_id: str="D76", '
-					'request_xml: str="", time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14660,9 +14575,7 @@ class Wonder( Fetcher ):
 					raise ValueError( 'required must contain declared parameter names.' )
 			
 			if not isinstance( self.parameters, dict ):
-				raise ValueError(
-					'parameters must be a dict of param_name -> schema definition.'
-				)
+				raise ValueError( 'parameters must be a dict of param_name -> schema definition.')
 			
 			func_name = self.function.strip( )
 			tool_name = self.tool.strip( )
@@ -14670,26 +14583,17 @@ class Wonder( Fetcher ):
 			
 			if self.required is None:
 				self.required = list( self.parameters.keys( ) )
-			
-			_schema = {
-					'name': func_name,
-					'description': f'{desc} This function uses the {tool_name} service.',
-					'parameters': {
-							'type': 'object',
-							'properties': self.parameters,
-							'required': self.required,
-					}
-			}
+			_schema = { 'name': func_name,
+				'description': f'{desc} This function uses the {tool_name} service.',
+				'parameters': { 'type': 'object', 'properties': self.parameters,
+					'required': self.required, } }
 			
 			return _schema
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'Wonder'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -14820,31 +14724,10 @@ class USGSEarthquakes( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'feed_url',
-				'search_url',
-				'mode',
-				'feed',
-				'start_date',
-				'end_date',
-				'min_magnitude',
-				'max_magnitude',
-				'limit',
-				'order_by',
-				'event_type',
-				'latitude',
-				'longitude',
-				'max_radius_km',
-				'params',
-				'payload',
-				'timeout',
-				'shape_feature_rows',
-				'summarize_features',
-				'fetch_feed',
-				'fetch_search',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'feed_url', 'search_url', 'mode', 'feed', 'start_date', 'end_date',
+			'min_magnitude', 'max_magnitude', 'limit', 'order_by', 'event_type', 'latitude',
+			'longitude', 'max_radius_km', 'params', 'payload', 'timeout', 'shape_feature_rows',
+			'summarize_features', 'fetch_feed', 'fetch_search', 'fetch', 'create_schema' ]
 	
 	def shape_feature_rows( self, features: List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]:
 		"""
@@ -14869,19 +14752,15 @@ class USGSEarthquakes( Fetcher ):
 				raise TypeError( 'features must be a list.' )
 			self.features = features
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for feature in self.features or [ ]:
 				properties = feature.get( 'properties', { } ) or { }
 				geometry = feature.get( 'geometry', { } ) or { }
 				coordinates = geometry.get( 'coordinates', [ ] ) or [ ]
-				
 				longitude = coordinates[ 0 ] if len( coordinates ) > 0 else None
 				latitude = coordinates[ 1 ] if len( coordinates ) > 1 else None
 				depth = coordinates[ 2 ] if len( coordinates ) > 2 else None
-				
 				epoch_ms = properties.get( 'time', None )
 				updated_ms = properties.get( 'updated', None )
-				
 				event_time = None
 				updated_time = None
 				
@@ -14900,25 +14779,15 @@ class USGSEarthquakes( Fetcher ):
 						).strftime( '%Y-%m-%d %H:%M:%S UTC' )
 					except Exception:
 						updated_time = str( updated_ms )
-				
-				rows.append(
-					{
-							'Id': feature.get( 'id', '' ),
-							'Magnitude': properties.get( 'mag', None ),
-							'Place': properties.get( 'place', '' ),
-							'Time': event_time,
-							'Updated': updated_time,
-							'Alert': properties.get( 'alert', '' ),
-							'Status': properties.get( 'status', '' ),
-							'Tsunami': properties.get( 'tsunami', None ),
-							'Felt Reports': properties.get( 'felt', None ),
-							'Depth (km)': depth,
-							'Latitude': latitude,
-							'Longitude': longitude,
-							'Event Type': properties.get( 'type', '' ),
-							'URL': properties.get( 'url', '' )
-					}
-				)
+				rows.append( { 'Id': feature.get( 'id', '' ), 'Magnitude': properties.get( 'mag', None ),
+						'Place': properties.get( 'place', '' ), 'Time': event_time,
+						'Updated': updated_time, 'Alert': properties.get( 'alert', '' ),
+						'Status': properties.get( 'status', '' ),
+						'Tsunami': properties.get( 'tsunami', None ),
+						'Felt Reports': properties.get( 'felt', None ), 'Depth (km)': depth,
+						'Latitude': latitude, 'Longitude': longitude,
+						'Event Type': properties.get( 'type', '' ),
+						'URL': properties.get( 'url', '' ) } )
 			
 			return rows
 		
@@ -14926,10 +14795,7 @@ class USGSEarthquakes( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'shape_feature_rows( self, features: List[ Dict[ str, Any ] ] ) '
-					'-> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_feature_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -14959,10 +14825,8 @@ class USGSEarthquakes( Fetcher ):
 			max_magnitude = None
 			strongest_place = ''
 			most_recent = ''
-			
 			for row in self.rows or [ ]:
 				magnitude = row.get( 'Magnitude', None )
-				
 				if magnitude is not None:
 					try:
 						if max_magnitude is None or float( magnitude ) > float( max_magnitude ):
@@ -14973,22 +14837,14 @@ class USGSEarthquakes( Fetcher ):
 				
 				if not most_recent and row.get( 'Time', '' ):
 					most_recent = str( row.get( 'Time', '' ) )
-			
-			return {
-					'count': count,
-					'max_magnitude': max_magnitude,
-					'strongest_place': strongest_place,
-					'most_recent': most_recent
-			}
+			return { 'count': count, 'max_magnitude': max_magnitude,
+				'strongest_place': strongest_place, 'most_recent': most_recent }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'summarize_features( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_features( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15017,46 +14873,27 @@ class USGSEarthquakes( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			throw_if( 'feed', feed )
-			
 			self.mode = 'feed'
 			self.feed = feed.strip( )
 			self.params = { }
 			self.url = f'{self.feed_url}/{self.feed}'
-			
-			self.response = requests.get(
-				url=self.url,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, headers=self.headers, timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( ) or { }
 			features = self.payload.get( 'features', [ ] ) or [ ]
 			rows = self.shape_feature_rows( features )
-			
-			return {
-					'mode': self.mode,
-					'feed': self.feed,
-					'url': self.url,
-					'params': self.params,
-					'title': self.payload.get( 'metadata', { } ).get( 'title', '' ),
-					'generated': self.payload.get( 'metadata', { } ).get( 'generated', None ),
-					'count': self.payload.get( 'metadata', { } ).get( 'count', len( rows ) ),
-					'bbox': self.payload.get( 'bbox', [ ] ),
-					'summary': self.summarize_features( rows ),
-					'rows': rows,
-					'raw': self.payload
-			}
+			return { 'mode': self.mode, 'feed': self.feed, 'url': self.url, 'params': self.params,
+				'title': self.payload.get( 'metadata', { } ).get( 'title', '' ),
+				'generated': self.payload.get( 'metadata', { } ).get( 'generated', None ),
+				'count': self.payload.get( 'metadata', { } ).get( 'count', len( rows ) ),
+				'bbox': self.payload.get( 'bbox', [ ] ), 'summary': self.summarize_features( rows ),
+				'rows': rows, 'raw': self.payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'fetch_feed( self, feed: str=all_day.geojson, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_feed( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15110,7 +14947,6 @@ class USGSEarthquakes( Fetcher ):
 			self.start_date = start_date
 			throw_if( 'end_date', end_date )
 			self.end_date = end_date
-			
 			self.mode = 'search'
 			self.start_date = self.start_date.strip( )
 			self.end_date = self.end_date.strip( )
@@ -15122,63 +14958,36 @@ class USGSEarthquakes( Fetcher ):
 			self.latitude = None if latitude is None else latitude
 			self.longitude = None if longitude is None else longitude
 			self.max_radius_km = None if max_radius_km is None else max_radius_km
-			
-			self.params = {
-					'format': 'geojson',
-					'starttime': self.start_date,
-					'endtime': self.end_date,
-					'minmagnitude': self.min_magnitude,
-					'maxmagnitude': self.max_magnitude,
-					'limit': self.limit,
-					'orderby': self.order_by,
-					'eventtype': self.event_type
-			}
+			self.params = { 'format': 'geojson', 'starttime': self.start_date,
+				'endtime': self.end_date, 'minmagnitude': self.min_magnitude,
+				'maxmagnitude': self.max_magnitude, 'limit': self.limit, 'orderby': self.order_by,
+				'eventtype': self.event_type }
 			
 			if self.latitude is not None and self.longitude is not None:
 				self.params[ 'latitude' ] = self.latitude
 				self.params[ 'longitude' ] = self.longitude
-				
 				if self.max_radius_km is not None:
 					self.params[ 'maxradiuskm' ] = self.max_radius_km
 			
 			self.url = self.search_url
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( ) or { }
 			features = self.payload.get( 'features', [ ] ) or [ ]
 			rows = self.shape_feature_rows( features )
-			
-			return {
-					'mode': self.mode,
-					'url': self.url,
-					'params': self.params,
-					'title': self.payload.get( 'metadata', { } ).get( 'title', '' ),
-					'generated': self.payload.get( 'metadata', { } ).get( 'generated', None ),
-					'count': self.payload.get( 'metadata', { } ).get( 'count', len( rows ) ),
-					'bbox': self.payload.get( 'bbox', [ ] ),
-					'summary': self.summarize_features( rows ),
-					'rows': rows,
-					'raw': self.payload
-			}
+			return { 'mode': self.mode, 'url': self.url, 'params': self.params,
+				'title': self.payload.get( 'metadata', { } ).get( 'title', '' ),
+				'generated': self.payload.get( 'metadata', { } ).get( 'generated', None ),
+				'count': self.payload.get( 'metadata', { } ).get( 'count', len( rows ) ),
+				'bbox': self.payload.get( 'bbox', [ ] ), 'summary': self.summarize_features( rows ),
+				'rows': rows, 'raw': self.payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'fetch_search( self, start_date: str, end_date: str, '
-					'min_magnitude: float=1.0, max_magnitude: float=10.0, '
-					'limit: int=25, order_by: str=time, event_type: str=earthquake, '
-					'latitude: float | None=None, longitude: float | None=None, '
-					'max_radius_km: float | None=None, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_search( self, **args ) -> Dict[ str, Any ]'
 			raise exception
 	
 	def fetch( self, mode: str='feed', feed: str='all_day.geojson',
@@ -15230,27 +15039,14 @@ class USGSEarthquakes( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'feed').strip( ).lower( )
-			
 			if active_mode == 'feed':
-				return self.fetch_feed(
-					feed=feed,
-					time=time
-				)
+				return self.fetch_feed( feed=feed, time=time )
 			
 			if active_mode == 'search':
-				return self.fetch_search(
-					start_date=start_date,
-					end_date=end_date,
-					min_magnitude=min_magnitude,
-					max_magnitude=max_magnitude,
-					limit=limit,
-					order_by=order_by,
-					event_type=event_type,
-					latitude=latitude,
-					longitude=longitude,
-					max_radius_km=max_radius_km,
-					time=time
-				)
+				return self.fetch_search( start_date=start_date, end_date=end_date,
+					min_magnitude=min_magnitude, max_magnitude=max_magnitude, limit=limit,
+					order_by=order_by, event_type=event_type, latitude=latitude,
+					longitude=longitude, max_radius_km=max_radius_km, time=time )
 			
 			raise ValueError( "Unsupported mode. Use 'feed' or 'search'." )
 		
@@ -15258,18 +15054,10 @@ class USGSEarthquakes( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'fetch( self, mode: str=feed, feed: str=all_day.geojson, '
-					'start_date: str=, end_date: str=, min_magnitude: float=1.0, '
-					'max_magnitude: float=10.0, limit: int=25, order_by: str=time, '
-					'event_type: str=earthquake, latitude: float | None=None, '
-					'longitude: float | None=None, max_radius_km: float | None=None, '
-					'time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			raise exception
 	
-	def create_schema( self, function: str, tool: str,
-			description: str, parameters: dict,
+	def create_schema( self, function: str, tool: str, description: str, parameters: dict,
 			required: list[ str ] | None=None ) -> Dict[ str, str ] | None:
 		"""
 			Construct and return a fully dynamic OpenAI Tool API schema definition.
@@ -15317,25 +15105,19 @@ class USGSEarthquakes( Fetcher ):
 			
 			return {
 					'name': self.function.strip( ),
-					'description': (
-							f"{self.description.strip( )} This function uses the "
-							f"{self.tool.strip( )} service."
-					),
+					'description': ( f"{self.description.strip( )} This function uses the "
+							f"{self.tool.strip( )} service." ),
 					'parameters': {
 							'type': 'object',
 							'properties': self.parameters,
 							'required': self.required
-					}
-			}
+					} }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSEarthquakes'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -15424,27 +15206,11 @@ class USGSWaterData( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'mode',
-				'api_key',
-				'params',
-				'payload',
-				'timeout',
-				'resolve_api_key',
-				'coalesce',
-				'request',
-				'shape_monitoring_locations',
-				'shape_time_series_metadata',
-				'shape_latest_values',
-				'summarize_rows',
-				'fetch_monitoring_locations',
-				'fetch_time_series_metadata',
-				'fetch_latest_continuous',
-				'fetch_latest_daily',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'base_url', 'mode', 'api_key', 'params', 'payload', 'timeout', 'resolve_api_key',
+			'coalesce', 'request', 'shape_monitoring_locations', 'shape_time_series_metadata',
+			'shape_latest_values', 'summarize_rows', 'fetch_monitoring_locations',
+			'fetch_time_series_metadata', 'fetch_latest_continuous', 'fetch_latest_daily', 'fetch',
+			'create_schema' ]
 	
 	def resolve_api_key( self ) -> Optional[ str ]:
 		"""
@@ -15460,12 +15226,8 @@ class USGSWaterData( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			candidates: List[ Optional[ str ] ] = [
-					os.getenv( 'USGS_WATERDATA_API_KEY' ),
-					os.getenv( 'DATA_GOV_API_KEY' ),
-					os.getenv( 'GOVINFO_API_KEY' )
-			]
-			
+			candidates: List[ Optional[ str ] ] = [ os.getenv( 'USGS_WATERDATA_API_KEY' ),
+				os.getenv( 'DATA_GOV_API_KEY' ), os.getenv( 'GOVINFO_API_KEY' ) ]
 			for candidate in candidates:
 				if candidate is not None and str( candidate ).strip( ):
 					return str( candidate ).strip( )
@@ -15482,10 +15244,12 @@ class USGSWaterData( Fetcher ):
 	
 	def coalesce( self, payload: Any ) -> List[ Dict[ str, Any ] ]:
 		"""
-			Normalize several possible USGS Water Data response layouts into a list of record dictionaries.
+			Normalize several possible USGS Water Data response layouts into a list of
+			record dictionaries.
 
 		Purpose:
-			Normalize several possible USGS Water Data response layouts into a list of record dictionaries.
+			Normalize several possible USGS Water Data response layouts into a list of
+			record dictionaries.
 
 		Args:
 			payload (Any): Decoded JSON payload returned by the API.
@@ -15519,8 +15283,7 @@ class USGSWaterData( Fetcher ):
 			Logger( ).write( exception )
 			raise exception
 	
-	def request( self, collection: str,
-			params: Optional[ Dict[ str, Any ] ] = None,
+	def request( self, collection: str, params: Optional[ Dict[ str, Any ] ]=None,
 			time: int=20 ) -> Dict[ str, Any ] | None:
 		"""
 			Issue a GET request to a USGS Water Data collection endpoint.
@@ -15544,42 +15307,24 @@ class USGSWaterData( Fetcher ):
 		try:
 			throw_if( 'collection', collection )
 			self.collection = collection
-			
 			self.url = f'{self.base_url}/collections/{self.collection.strip( )}'
 			self.params = { }
-			
 			for key, value in (params or { }).items( ):
 				if value is None:
 					continue
 				if isinstance( value, str ) and not value.strip( ):
 					continue
 				self.params[ key ] = value
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( ) or { }
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
-		
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'request( self, collection: str, '
-					'params: Optional[ Dict[ str, Any ] ]=None, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'request( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15607,7 +15352,6 @@ class USGSWaterData( Fetcher ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
 				properties = item.get( 'properties', { } ) or item
 				geometry = item.get( 'geometry', { } ) or { }
@@ -15617,68 +15361,31 @@ class USGSWaterData( Fetcher ):
 					0 ] if len( coordinates ) > 0 else properties.get( 'longitude', None )
 				latitude = coordinates[
 					1 ] if len( coordinates ) > 1 else properties.get( 'latitude', None )
-				
-				identifier = (
-						properties.get( 'monitoring_location_id', None ) or
-						properties.get( 'monitoringLocationIdentifier', None ) or
-						properties.get( 'site_no', None ) or
-						properties.get( 'siteNumber', None ) or
-						item.get( 'id', '' )
-				)
-				
-				name = (
-						properties.get( 'monitoring_location_name', None ) or
-						properties.get( 'monitoringLocationName', None ) or
-						properties.get( 'site_name', None ) or
-						properties.get( 'siteName', '' )
-				)
-				
-				state = (
-						properties.get( 'state', None ) or
-						properties.get( 'state_code', None ) or
-						properties.get( 'stateCode', '' )
-				)
-				
-				county = (
-						properties.get( 'county', None ) or
-						properties.get( 'county_name', None ) or
-						properties.get( 'countyName', '' )
-				)
-				
+				identifier = (properties.get( 'monitoring_location_id', None ) or properties.get(
+					'monitoringLocationIdentifier', None ) or properties.get( 'site_no',
+					None ) or properties.get( 'siteNumber', None ) or item.get( 'id', '' ))
+				name = (properties.get( 'monitoring_location_name', None ) or properties.get(
+					'monitoringLocationName', None ) or properties.get( 'site_name',
+					None ) or properties.get( 'siteName', '' ))
+				state = (properties.get( 'state', None ) or properties.get( 'state_code',
+					None ) or properties.get( 'stateCode', '' ))
+				county = (properties.get( 'county', None ) or properties.get( 'county_name',
+					None ) or properties.get( 'countyName', '' ))
 				site_type = (
-						properties.get( 'site_type', None ) or
-						properties.get( 'siteType', '' )
-				)
-				
-				huc = (
-						properties.get( 'huc', None ) or
-						properties.get( 'huc_cd', None ) or
-						properties.get( 'hucCode', '' )
-				)
-				
+						properties.get( 'site_type', None ) or properties.get( 'siteType', '' ))
+				huc = (properties.get( 'huc', None ) or properties.get( 'huc_cd',
+					None ) or properties.get( 'hucCode', '' ))
 				rows.append(
-					{
-							'Monitoring Location ID': identifier,
-							'Name': name,
-							'Site Type': site_type,
-							'State': state,
-							'County': county,
-							'HUC': huc,
-							'Latitude': latitude,
-							'Longitude': longitude
-					}
-				)
-			
+					{ 'Monitoring Location ID': identifier, 'Name': name, 'Site Type': site_type,
+						'State': state, 'County': county, 'HUC': huc, 'Latitude': latitude,
+						'Longitude': longitude } )
 			return rows
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'shape_monitoring_locations( self, records: '
-					'List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_monitoring_locations( self, **rsgs ) -> List[Dict[str, Any]]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15706,58 +15413,33 @@ class USGSWaterData( Fetcher ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
 				properties = item.get( 'properties', { } ) or item
-				
-				rows.append(
-					{
-							'Monitoring Location ID': (
-									properties.get( 'monitoring_location_id', None ) or
-									properties.get( 'monitoringLocationIdentifier', None ) or
-									properties.get( 'site_no', '' )
-							),
-							'Parameter Code': (
-									properties.get( 'parameter_code', None ) or
-									properties.get( 'parameterCode', '' )
-							),
-							'Parameter Name': (
-									properties.get( 'parameter_name', None ) or
-									properties.get( 'parameterName', '' )
-							),
-							'Statistic ID': (
-									properties.get( 'statistic_id', None ) or
-									properties.get( 'statisticId', '' )
-							),
-							'Statistic Name': (
-									properties.get( 'statistic_name', None ) or
-									properties.get( 'statisticName', '' )
-							),
-							'Unit': (
-									properties.get( 'unit_of_measure', None ) or
-									properties.get( 'unitOfMeasure', '' )
-							),
-							'Begin Time': (
-									properties.get( 'begin_time', None ) or
-									properties.get( 'beginTime', '' )
-							),
-							'End Time': (
-									properties.get( 'end_time', None ) or
-									properties.get( 'endTime', '' )
-							)
-					}
-				)
+				rows.append( { 'Monitoring Location ID': (
+						properties.get( 'monitoring_location_id', None ) or properties.get(
+					'monitoringLocationIdentifier', None ) or properties.get( 'site_no', '' )),
+					'Parameter Code': (properties.get( 'parameter_code', None ) or properties.get(
+						'parameterCode', '' )), 'Parameter Name': (
+							properties.get( 'parameter_name', None ) or properties.get(
+						'parameterName', '' )), 'Statistic ID': (
+							properties.get( 'statistic_id', None ) or properties.get(
+						'statisticId',
+						'' )), 'Statistic Name': (
+							properties.get( 'statistic_name', None ) or properties.get(
+						'statisticName', '' )), 'Unit': (
+							properties.get( 'unit_of_measure', None ) or properties.get(
+						'unitOfMeasure', '' )), 'Begin Time': (
+							properties.get( 'begin_time', None ) or properties.get( 'beginTime',
+						'' )), 'End Time': (
+							properties.get( 'end_time', None ) or properties.get( 'endTime',
+						'' )) } )
 			
 			return rows
-		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'shape_time_series_metadata( self, records: '
-					'List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_time_series_metadata( self, **args ) -> List[Dict[str, Any]]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15785,65 +15467,35 @@ class USGSWaterData( Fetcher ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
 				properties = item.get( 'properties', { } ) or item
-				
-				rows.append(
-					{
-							'Monitoring Location ID': (
-									properties.get( 'monitoring_location_id', None ) or
-									properties.get( 'monitoringLocationIdentifier', None ) or
-									properties.get( 'site_no', '' )
-							),
-							'Name': (
-									properties.get( 'monitoring_location_name', None ) or
-									properties.get( 'monitoringLocationName', None ) or
-									properties.get( 'site_name', '' )
-							),
-							'Parameter Code': (
-									properties.get( 'parameter_code', None ) or
-									properties.get( 'parameterCode', '' )
-							),
-							'Parameter Name': (
-									properties.get( 'parameter_name', None ) or
-									properties.get( 'parameterName', '' )
-							),
-							'Statistic ID': (
-									properties.get( 'statistic_id', None ) or
-									properties.get( 'statisticId', '' )
-							),
-							'Value': (
-									properties.get( 'result_value', None ) or
-									properties.get( 'value', None ) or
-									properties.get( 'primary_value', '' )
-							),
-							'Unit': (
-									properties.get( 'unit_of_measure', None ) or
-									properties.get( 'unitOfMeasure', '' )
-							),
-							'Time': (
-									properties.get( 'time', None ) or
-									properties.get( 'result_time', None ) or
-									properties.get( 'resultTime', '' )
-							),
-							'Approval Status': (
-									properties.get( 'approval_status', None ) or
-									properties.get( 'approvalStatus', '' )
-							)
-					}
-				)
-			
+				rows.append( { 'Monitoring Location ID': (
+						properties.get( 'monitoring_location_id', None ) or properties.get(
+					'monitoringLocationIdentifier', None ) or properties.get( 'site_no', '' )),
+					'Name': (properties.get( 'monitoring_location_name', None ) or properties.get(
+						'monitoringLocationName', None ) or properties.get( 'site_name', '' )),
+					'Parameter Code': (properties.get( 'parameter_code', None ) or properties.get(
+						'parameterCode', '' )), 'Parameter Name': (
+							properties.get( 'parameter_name', None ) or properties.get(
+						'parameterName', '' )), 'Statistic ID': (
+							properties.get( 'statistic_id', None ) or properties.get(
+						'statisticId',
+						'' )), 'Value': (
+							properties.get( 'result_value', None ) or properties.get( 'value',
+						None ) or properties.get( 'primary_value', '' )), 'Unit': (
+							properties.get( 'unit_of_measure', None ) or properties.get(
+						'unitOfMeasure', '' )), 'Time': (
+							properties.get( 'time', None ) or properties.get( 'result_time',
+						None ) or properties.get( 'resultTime', '' )), 'Approval Status': (
+							properties.get( 'approval_status', None ) or properties.get(
+						'approvalStatus', '' )) } )
 			return rows
-		
+	
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'shape_latest_values( self, records: '
-					'List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_latest_values( self, **args) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15864,8 +15516,7 @@ class USGSWaterData( Fetcher ):
 			Error: Wraps and propagates the underlying provider or request exception.
 		"""
 		try:
-			if rows is None:
-				throw_if( 'rows', rows )
+			throw_if( 'rows', rows )
 			if not isinstance( rows, list ):
 				raise TypeError( 'rows must be a list.' )
 			self.rows = rows
@@ -15875,10 +15526,8 @@ class USGSWaterData( Fetcher ):
 			first_value = ''
 			
 			if self.rows:
-				first_site = str(
-					self.rows[ 0 ].get( 'Name', '' ) or
-					self.rows[ 0 ].get( 'Monitoring Location ID', '' ) or ''
-				)
+				first_site = str( self.rows[ 0 ].get( 'Name', '' ) or
+					self.rows[ 0 ].get( 'Monitoring Location ID', '' ) or '' )
 				first_parameter = str( self.rows[ 0 ].get( 'Parameter Name', '' ) or '' )
 				first_value = str( self.rows[ 0 ].get( 'Value', '' ) or '' )
 			
@@ -15893,10 +15542,7 @@ class USGSWaterData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method =  'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15930,39 +15576,22 @@ class USGSWaterData( Fetcher ):
 		"""
 		try:
 			self.mode = 'monitoring-locations'
-			base = self.request(
-				collection='monitoring-locations',
-				params={
-						'monitoring_location_id': monitoring_location_id.strip( ),
-						'state_code': state_code.strip( ),
-						'county_code': county_code.strip( ),
-						'site_type': site_type.strip( ),
-						'limit': max( 1, limit )
-				},
-				time=time
-			) or { }
+			base = self.request( collection='monitoring-locations',
+				params={ 'monitoring_location_id': monitoring_location_id.strip( ),
+					'state_code': state_code.strip( ), 'county_code': county_code.strip( ),
+					'site_type': site_type.strip( ), 'limit': max( 1, limit ) }, time=time ) or { }
 			
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_monitoring_locations( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'fetch_monitoring_locations( self, monitoring_location_id: str=, '
-					'state_code: str=, county_code: str=, site_type: str=, '
-					'limit: int=25, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_monitoring_locations( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -15992,37 +15621,22 @@ class USGSWaterData( Fetcher ):
 		"""
 		try:
 			self.mode = 'time-series-metadata'
-			base = self.request(
-				collection='time-series-metadata',
-				params={
-						'monitoring_location_id': monitoring_location_id.strip( ),
-						'parameter_code': parameter_code.strip( ),
-						'limit': max( 1, limit )
-				},
-				time=time
-			) or { }
+			base = self.request( collection='time-series-metadata',
+				params={ 'monitoring_location_id': monitoring_location_id.strip( ),
+					'parameter_code': parameter_code.strip( ), 'limit': max( 1, limit ) },
+				time=time ) or { }
 			
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_time_series_metadata( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'fetch_time_series_metadata( self, monitoring_location_id: str=, '
-					'parameter_code: str=, limit: int=25, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_time_series_metadata( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16054,35 +15668,21 @@ class USGSWaterData( Fetcher ):
 			self.mode = 'latest-continuous'
 			base = self.request(
 				collection='latest-continuous',
-				params={
-						'monitoring_location_id': monitoring_location_id.strip( ),
-						'parameter_code': parameter_code.strip( ),
-						'limit': max( 1, limit )
-				},
-				time=time
-			) or { }
+				params={ 'monitoring_location_id': monitoring_location_id.strip( ),
+					'parameter_code': parameter_code.strip( ), 'limit': max( 1, limit ) },
+				time=time ) or { }
 			
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_latest_values( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'fetch_latest_continuous( self, monitoring_location_id: str=, '
-					'parameter_code: str=, limit: int=25, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_latest_continuous( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16114,35 +15714,21 @@ class USGSWaterData( Fetcher ):
 			self.mode = 'latest-daily'
 			base = self.request(
 				collection='latest-daily',
-				params={
-						'monitoring_location_id': monitoring_location_id.strip( ),
-						'parameter_code': parameter_code.strip( ),
-						'limit': max( 1, limit )
-				},
-				time=time
-			) or { }
+				params={ 'monitoring_location_id': monitoring_location_id.strip( ),
+					'parameter_code': parameter_code.strip( ), 'limit': max( 1, limit ) },
+				time=time ) or { }
 			
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_latest_values( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'fetch_latest_daily( self, monitoring_location_id: str=, '
-					'parameter_code: str=, limit: int=25, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_latest_daily( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16186,56 +15772,31 @@ class USGSWaterData( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'monitoring-locations').strip( ).lower( )
-			
 			if active_mode == 'monitoring-locations':
 				return self.fetch_monitoring_locations(
-					monitoring_location_id=monitoring_location_id,
-					state_code=state_code,
-					county_code=county_code,
-					site_type=site_type,
-					limit=limit,
-					time=time
-				)
+					monitoring_location_id=monitoring_location_id, state_code=state_code,
+					county_code=county_code, site_type=site_type, limit=limit, time=time )
 			
 			if active_mode == 'time-series-metadata':
-				return self.fetch_time_series_metadata(
-					monitoring_location_id=monitoring_location_id,
-					parameter_code=parameter_code,
-					limit=limit,
-					time=time
-				)
+				return self.fetch_time_series_metadata( monitoring_location_id=monitoring_location_id,
+					parameter_code=parameter_code, limit=limit, time=time )
 			
 			if active_mode == 'latest-continuous':
-				return self.fetch_latest_continuous(
-					monitoring_location_id=monitoring_location_id,
-					parameter_code=parameter_code,
-					limit=limit,
-					time=time
-				)
+				return self.fetch_latest_continuous( monitoring_location_id=monitoring_location_id,
+					parameter_code=parameter_code, limit=limit, time=time )
 			
 			if active_mode == 'latest-daily':
-				return self.fetch_latest_daily(
-					monitoring_location_id=monitoring_location_id,
-					parameter_code=parameter_code,
-					limit=limit,
-					time=time
-				)
+				return self.fetch_latest_daily( monitoring_location_id=monitoring_location_id,
+					parameter_code=parameter_code, limit=limit, time=time )
 			
-			raise ValueError(
-				"Unsupported mode. Use 'monitoring-locations', "
-				"'time-series-metadata', 'latest-continuous', or 'latest-daily'."
-			)
+			raise ValueError( "Unsupported mode. Use 'monitoring-locations', "
+				"'time-series-metadata', 'latest-continuous', or 'latest-daily'." )
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'fetch( self, mode: str=monitoring-locations, '
-					'monitoring_location_id: str=, state_code: str=, '
-					'county_code: str=, site_type: str=, parameter_code: str=, '
-					'limit: int=25, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16303,10 +15864,7 @@ class USGSWaterData( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSWaterData'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -16375,10 +15933,7 @@ class USGSTheNationalMap( Fetcher ):
 		self.payload = { }
 		self.timeout = 20
 		self.agents = cfg.AGENTS
-		self.headers = {
-				'Accept': 'application/json',
-				'User-Agent': self.agents
-		}
+		self.headers = { 'Accept': 'application/json', 'User-Agent': self.agents }
 	
 	def __dir__( self ) -> List[ str ]:
 		"""
@@ -16390,22 +15945,9 @@ class USGSTheNationalMap( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'mode',
-				'params',
-				'payload',
-				'timeout',
-				'request',
-				'coalesce',
-				'shape_dataset_rows',
-				'shape_product_rows',
-				'summarize_rows',
-				'fetch_datasets',
-				'fetch_products',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'base_url', 'mode', 'params', 'payload', 'timeout', 'request', 'coalesce',
+			'shape_dataset_rows', 'shape_product_rows', 'summarize_rows', 'fetch_datasets',
+			'fetch_products', 'fetch', 'create_schema' ]
 	
 	def request( self, endpoint: str,
 			params: Optional[ Dict[ str, Any ] ] = None,
@@ -16432,42 +15974,25 @@ class USGSTheNationalMap( Fetcher ):
 		try:
 			throw_if( 'endpoint', endpoint )
 			self.endpoint = endpoint
-			
 			self.url = f'{self.base_url}/{self.endpoint.strip( )}'
 			self.params = { }
-			
 			for key, value in (params or { }).items( ):
 				if value is None:
 					continue
 				if isinstance( value, str ) and not value.strip( ):
 					continue
 				self.params[ key ] = value
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( ) or { }
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'request( self, endpoint: str, '
-					'params: Optional[ Dict[ str, Any ] ]=None, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'request( self, **args )-> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16536,8 +16061,7 @@ class USGSTheNationalMap( Fetcher ):
 			rows: List[ Dict[ str, Any ] ] = [ ]
 			
 			for item in self.records or [ ]:
-				rows.append(
-					{
+				rows.append( {
 							'Id': item.get( 'id', '' ),
 							'Dataset': (
 									item.get( 'sbDatasetTag', None ) or
@@ -16554,8 +16078,7 @@ class USGSTheNationalMap( Fetcher ):
 									item.get( 'description', None ) or
 									item.get( 'summary', '' )
 							)
-					}
-				)
+					} )
 			
 			return rows
 		
@@ -16563,10 +16086,7 @@ class USGSTheNationalMap( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'shape_dataset_rows( self, records: '
-					'List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_dataset_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16594,26 +16114,17 @@ class USGSTheNationalMap( Fetcher ):
 				raise TypeError( 'records must be a list.' )
 			self.records = records
 			rows: List[ Dict[ str, Any ] ] = [ ]
-			
 			for item in self.records or [ ]:
-				download_url = (
-						item.get( 'downloadURL', None ) or
-						item.get( 'downloadUrl', None ) or
-						item.get( 'url', '' )
-				)
-				
-				meta_url = (
-						item.get( 'metaUrl', None ) or
-						item.get( 'metadataURL', None ) or
-						item.get( 'metadataUrl', '' )
-				)
+				download_url = (item.get( 'downloadURL', None ) or item.get( 'downloadUrl',
+					None ) or item.get( 'url', '' ))
+				meta_url = ( item.get( 'metaUrl', None ) or item.get(
+					'metadataURL', None ) or item.get( 'metadataUrl', '' ))
 				
 				formats = item.get( 'format', None )
 				if isinstance( formats, list ):
 					formats = ', '.join( [ str( value ) for value in formats ] )
 				
-				rows.append(
-					{
+				rows.append( {
 							'Id': (
 									item.get( 'sourceId', None ) or
 									item.get( 'id', '' )
@@ -16640,8 +16151,7 @@ class USGSTheNationalMap( Fetcher ):
 							),
 							'Download URL': download_url,
 							'Metadata URL': meta_url
-					}
-				)
+					} )
 			
 			return rows
 		
@@ -16649,10 +16159,7 @@ class USGSTheNationalMap( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'shape_product_rows( self, records: '
-					'List[ Dict[ str, Any ] ] ) -> List[ Dict[ str, Any ] ]'
-			)
+			exception.method = 'shape_product_rows( self, **args ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16681,28 +16188,17 @@ class USGSTheNationalMap( Fetcher ):
 			count = len( self.rows or [ ] )
 			first_title = ''
 			first_dataset = ''
-			
 			if self.rows:
 				first_title = str(
-					self.rows[ 0 ].get( 'Title', '' ) or
-					self.rows[ 0 ].get( 'Name', '' ) or ''
-				)
+					self.rows[ 0 ].get( 'Title', '' ) or self.rows[ 0 ].get( 'Name', '' ) or '' )
 				first_dataset = str( self.rows[ 0 ].get( 'Dataset', '' ) or '' )
-			
-			return {
-					'count': count,
-					'first_title': first_title,
-					'first_dataset': first_dataset
-			}
+			return { 'count': count, 'first_title': first_title, 'first_dataset': first_dataset }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'summarize_rows( self, rows: List[ Dict[ str, Any ] ] ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'summarize_rows( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16724,23 +16220,12 @@ class USGSTheNationalMap( Fetcher ):
 		"""
 		try:
 			self.mode = 'datasets'
-			base = self.request(
-				endpoint='datasets',
-				params={ },
-				time=time
-			) or { }
-			
+			base = self.request( endpoint='datasets', params={ }, time=time ) or { }
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_dataset_rows( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
@@ -16782,40 +16267,22 @@ class USGSTheNationalMap( Fetcher ):
 		"""
 		try:
 			self.mode = 'products'
-			base = self.request(
-				endpoint='products',
-				params={
-						'datasets': dataset.strip( ),
-						'q': q.strip( ),
-						'bbox': bbox.strip( ),
-						'prodFormats': prod_formats.strip( ),
-						'max': max( 1, max_items ),
-						'offset': max( 0, offset )
-				},
-				time=time
-			) or { }
+			base = self.request( endpoint='products',
+				params={ 'datasets': dataset.strip( ), 'q': q.strip( ), 'bbox': bbox.strip( ),
+					'prodFormats': prod_formats.strip( ), 'max': max( 1, max_items ),
+					'offset': max( 0, offset ) }, time=time ) or { }
 			
 			records = self.coalesce( base.get( 'raw', { } ) )
 			rows = self.shape_product_rows( records )
-			
-			return {
-					'mode': self.mode,
-					'url': base.get( 'url', '' ),
-					'params': base.get( 'params', { } ),
-					'summary': self.summarize_rows( rows ),
-					'rows': rows,
-					'raw': base.get( 'raw', { } )
-			}
+			return { 'mode': self.mode, 'url': base.get( 'url', '' ),
+				'params': base.get( 'params', { } ), 'summary': self.summarize_rows( rows ),
+				'rows': rows, 'raw': base.get( 'raw', { } ) }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'fetch_products( self, dataset: str=, q: str=, bbox: str=, '
-					'prod_formats: str=, max_items: int=25, offset: int=0, '
-					'time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch_products( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16856,22 +16323,11 @@ class USGSTheNationalMap( Fetcher ):
 		"""
 		try:
 			active_mode = (mode or 'products').strip( ).lower( )
-			
 			if active_mode == 'datasets':
-				return self.fetch_datasets(
-					time=time
-				)
-			
+				return self.fetch_datasets( time=time )
 			if active_mode == 'products':
-				return self.fetch_products(
-					dataset=dataset,
-					q=q,
-					bbox=bbox,
-					prod_formats=prod_formats,
-					max_items=max_items,
-					offset=offset,
-					time=time
-				)
+				return self.fetch_products( dataset=dataset, q=q, bbox=bbox,
+					prod_formats=prod_formats, max_items=max_items, offset=offset, time=time )
 			
 			raise ValueError( "Unsupported mode. Use 'datasets' or 'products'." )
 		
@@ -16879,11 +16335,7 @@ class USGSTheNationalMap( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'fetch( self, mode: str=products, dataset: str=, q: str=, '
-					'bbox: str=, prod_formats: str=, max_items: int=25, '
-					'offset: int=0, time: int=20 ) -> Dict[ str, Any ]'
-			)
+			exception.method = 'fetch( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
@@ -16951,10 +16403,7 @@ class USGSTheNationalMap( Fetcher ):
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSTheNationalMap'
-			exception.method = (
-					'create_schema( self, function: str, tool: str, description: str, '
-					'parameters: dict, required: list[ str ] ) -> Dict[ str, str ]'
-			)
+			exception.method = 'create_schema( self, **args ) -> Dict[ str, str ]'
 			Logger( ).write( exception )
 			raise exception
 
@@ -17038,22 +16487,9 @@ class USGSScienceBase( Fetcher ):
 		Returns:
 			List[str]: Records returned by the provider.
 		"""
-		return [
-				'base_url',
-				'mode',
-				'params',
-				'payload',
-				'timeout',
-				'request',
-				'coalesce',
-				'shape_item_rows',
-				'shape_single_item',
-				'summarize_rows',
-				'fetch_items',
-				'fetch_item',
-				'fetch',
-				'create_schema'
-		]
+		return [ 'base_url', 'mode', 'params', 'payload', 'timeout', 'request', 'coalesce',
+			'shape_item_rows', 'shape_single_item', 'summarize_rows', 'fetch_items', 'fetch_item',
+			'fetch', 'create_schema' ]
 	
 	def request( self, endpoint: str,
 			params: Optional[ Dict[ str, Any ] ] = None,
@@ -17080,42 +16516,25 @@ class USGSScienceBase( Fetcher ):
 		try:
 			throw_if( 'endpoint', endpoint )
 			self.endpoint = endpoint
-			
 			self.url = f'{self.base_url}/{self.endpoint.strip( )}'
 			self.params = { }
-			
 			for key, value in (params or { }).items( ):
 				if value is None:
 					continue
 				if isinstance( value, str ) and not value.strip( ):
 					continue
 				self.params[ key ] = value
-			
-			self.response = requests.get(
-				url=self.url,
-				params=self.params,
-				headers=self.headers,
-				timeout=time
-			)
+			self.response = requests.get( url=self.url, params=self.params, headers=self.headers,
+				timeout=time )
 			self.response.raise_for_status( )
-			
 			self.payload = self.response.json( ) or { }
-			
-			return {
-					'url': self.url,
-					'params': self.params,
-					'raw': self.payload
-			}
+			return { 'url': self.url, 'params': self.params, 'raw': self.payload }
 		
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'fetchers'
 			exception.cause = 'USGSScienceBase'
-			exception.method = (
-					'request( self, endpoint: str, '
-					'params: Optional[ Dict[ str, Any ] ]=None, time: int=20 ) '
-					'-> Dict[ str, Any ]'
-			)
+			exception.method = 'request( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception
 	
