@@ -31,6 +31,9 @@ ___
 
 Iyrin is a geospatial, scientific-data, document-processing, and agentic-analysis application. It combines mapping services, environmental and scientific APIs, live-world operational data, document chunking, embeddings, vector storage, geospatial analytics, and provider-neutral tool interfaces in a single application.
 
+## 🎥 Demo
+![](https://github.com/is-leeroy-jenkins/iyrin/blob/main/resources/images/iyrin-demo.gif)
+
 <a id="core-capabilities"></a>
 
 ## ✨ Core Capabilities
